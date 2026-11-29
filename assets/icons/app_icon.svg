@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+
+    <!-- Ribbon 1 Gradient (Bright violet to purple) -->
+    <linearGradient id="ribbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E9D5FF" />
+    </linearGradient>
+
+    <!-- Ribbon 2 Gradient (Electric Cyan/Lavender accent) -->
+    <linearGradient id="ribbonGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#F3E8FF" />
+    </linearGradient>
+
+    <!-- Glowing Shadow -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#4C1D95" flood-opacity="0.45" />
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+
+    <filter id="markShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2E1065" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- App Icon Background: Premium iOS/Android Squircle -->
+  <rect x="32" y="32" width="448" height="448" rx="108" ry="108" fill="url(#bgGrad)" filter="url(#glow)"/>
+
+  <!-- Subtle Inner Border Highlight -->
+  <rect x="33" y="33" width="446" height="446" rx="107" ry="107" fill="none" stroke="rgba(255, 255, 255, 0.22)" stroke-width="2.5"/>
+
+  <!-- Central Symbol: Dynamic Stylized 'P' formed by split BNPL flow ribbons with forward time arrow -->
+  <g filter="url(#markShadow)" transform="translate(4, -2)">
+    <!-- Vertical Spine of the 'P' representing Stability / Ledger -->
+    <rect x="156" y="132" width="44" height="248" rx="22" fill="url(#ribbonGrad1)" />
+
+    <!-- Top Loop & Forward Split Curve of 'P' representing 4 Split Installments / Fluid Time -->
+    <!-- Segment 1: Upper arch -->
+    <path d="M 178 132 
+             C 240 132, 330 148, 330 220 
+             C 330 286, 250 304, 180 304 
+             C 168 304, 156 304, 156 304" 
+          fill="none" 
+          stroke="url(#ribbonGrad1)" 
+          stroke-width="44" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"/>
+
+    <!-- Dynamic Overlay Ribbon: The Forward Flex Arrow curving out from the center, symbolizing Pay Later & Growth -->
+    <path d="M 230 218
+             C 278 218, 356 242, 356 312
+             C 356 358, 318 380, 268 380
+             C 224 380, 204 362, 196 350"
+          fill="none"
+          stroke="url(#ribbonGrad2)"
+          stroke-width="36"
+          stroke-linecap="round"
+          stroke-dasharray="0" />
+
+    <!-- 4 Accent Dots representing "Pay in 4" split milestone badges -->
+    <circle cx="340" cy="180" r="10" fill="#38BDF8" opacity="0.95" />
+    <circle cx="372" cy="280" r="10" fill="#34D399" opacity="0.95" />
+    <circle cx="280" cy="380" r="9" fill="#FBBF24" opacity="0.95" />
+  </g>
+</svg>

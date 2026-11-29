@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mob_1",
+    "operator": "Jio True 5G",
+    "planName": "Hero Unlimited 84 Days",
+    "price": 859,
+    "validity": "84 Days",
+    "data": "2.0 GB / Day + Unlimited 5G",
+    "calls": "Unlimited Voice",
+    "benefits": ["JioCinema Premium", "JioTV", "JioCloud"]
+  },
+  {
+    "id": "mob_2",
+    "operator": "Airtel 5G Plus",
+    "planName": "Entertainment 5G 84 Days",
+    "price": 979,
+    "validity": "84 Days",
+    "data": "2.0 GB / Day + Truly Unlimited 5G",
+    "calls": "Unlimited",
+    "benefits": ["Disney+ Hotstar 3 Months", "Airtel Xstream Play", "Apollo 24|7 Circle"]
+  },
+  {
+    "id": "mob_3",
+    "operator": "Vi (Vodafone Idea)",
+    "planName": "Binge All Night 28 Days",
+    "price": 349,
+    "validity": "28 Days",
+    "data": "1.5 GB / Day + Night Binge (12AM-6AM)",
+    "calls": "Unlimited",
+    "benefits": ["Weekend Data Rollover", "Vi Movies & TV"]
+  },
+  {
+    "id": "mob_4",
+    "operator": "Jio Annual Plan",
+    "planName": "365 Days Super Saver",
+    "price": 3599,
+    "validity": "365 Days",
+    "data": "2.5 GB / Day + Unlimited 5G",
+    "calls": "Unlimited Voice for 1 Year",
+    "benefits": ["FanCode Subscription", "Priority 5G"]
+  }
+]

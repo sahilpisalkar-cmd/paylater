@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PayLater - Buy Now Pay Later & Savings Goals</title>
+  <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+  <div class="emulator-container">
+    <!-- Desktop Header / Info Bar -->
+    <header class="desktop-banner">
+      <div class="banner-brand">
+        <img src="../assets/icons/app_icon.svg" alt="PayLater Logo" class="brand-icon">
+        <div class="brand-text">
+          <h1>Pay<span>Later</span></h1>
+          <p>Product Prototype • Flutter Android Architecture</p>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button id="themeToggleBtn" class="pill-btn" title="Toggle Light/Dark Theme">
+          <span class="theme-icon">🌙</span> Dark Mode
+        </button>
+        <button id="quickCheckoutBtn" class="pill-btn primary">
+          <span>⚡</span> Simulate Checkout
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Device Mockup Frame -->
+    <div class="device-frame">
+      <div class="device-notch">
+        <div class="notch-speaker"></div>
+        <div class="notch-camera"></div>
+      </div>
+
+      <!-- Android Mobile Status Bar -->
+      <div class="mobile-status-bar">
+        <span class="status-time" id="statusTime">09:41</span>
+        <div class="status-icons">
+          <span>5G</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25c-.2.2-.2.51 0 .71.2.2.51.2.71 0l.64-.64C7.26 19.46 9.49 20.25 12 20.25c4.97 0 9-4.03 9-9s-4.03-9.25-9-9.25zm0 16.5c-4.14 0-7.5-3.36-7.5-7.5S7.86 4.5 12 4.5s7.5 3.36 7.5 7.5-3.36 7.5-7.5 7.5z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+        </div>
+      </div>
+
+      <!-- Main App Body -->
+      <div class="app-viewport">
+        <!-- SCREEN: HOME -->
+        <section id="screen-home" class="screen active">
+          <!-- Top App Bar -->
+          <div class="app-header">
+            <div class="brand-row">
+              <div class="logo-badge">
+                <svg viewBox="0 0 100 100" width="28" height="28">
+                  <rect width="100" height="100" rx="24" fill="#7C3AED"/>
+                  <rect x="28" y="22" width="12" height="56" rx="6" fill="#fff"/>
+                  <path d="M 34 22 C 54 22, 74 28, 74 46 C 74 64, 54 70, 34 70" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+                  <circle cx="74" cy="38" r="4" fill="#38BDF8"/>
+                </svg>
+              </div>
+              <div class="header-title">
+                <h2>Pay<span class="purple-text">Later</span></h2>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" id="notifBtn" title="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span class="badge-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="screen-scrollable">
+            <!-- Global Search Bar -->
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="globalSearchInput" placeholder="Search stores, brands, electronics, gift cards...">
+            </div>
+
+            <!-- Purchasing Power Master Card -->
+            <div class="purchasing-card">
+              <div class="card-glow"></div>
+              <div class="card-top">
+                <span class="card-label">AVAILABLE PURCHASING POWER</span>
+                <button class="toggle-mask-btn" id="toggleMaskBtn" title="Show/Hide balance">
+                  <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+              <div class="power-amount" id="purchasingPowerValue">₹58,500</div>
+              <div class="card-bottom">
+                <div class="cashback-badge" id="openCashbackBtn">
+                  <span class="coin-icon">🎁</span>
+                  <span>Cashback: <strong id="cashbackBalance">₹1,240</strong></span>
+                </div>
+                <span class="tag-zero">0% APR on Pay in 4</span>
+              </div>
+            </div>
+
+            <!-- Virtual Card Widget -->
+            <div class="virtual-card-container">
+              <div class="virtual-card" id="virtualCard">
+                <div class="vc-header">
+                  <div class="vc-brand">
+                    <span class="vc-chip"></span>
+                    <span class="vc-logo-text">PayLater Virtual</span>
+                  </div>
+                  <span class="vc-status" id="vcStatus">ACTIVE</span>
+                </div>
+                <div class="vc-number" id="vcNumber">4352 •••• •••• 8892</div>
+                <div class="vc-footer">
+                  <div class="vc-exp">
+                    <label>EXPIRES</label>
+                    <span>09/29</span>
+                  </div>
+                  <div class="vc-cvv">
+                    <label>CVV</label>
+                    <span id="vcCvv">•••</span>
+                  </div>
+                  <div class="vc-actions">
+                    <button class="vc-action-btn" id="vcRevealBtn">Reveal Details</button>
+                    <button class="vc-action-btn icon-only" id="vcFreezeBtn" title="Freeze/Unfreeze">❄️</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stores For You Carousel -->
+            <div class="section-row">
+              <h3>Stores for you</h3>
+              <a href="#" class="see-all-link" id="seeAllStoresBtn">See all</a>
+            </div>
+            <div class="stores-scroll" id="storesContainer">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Savings Goals Section -->
+            <div class="section-row">
+              <h3>Savings Goals</h3>
+              <button class="btn-text-icon" id="addGoalBtn">+ New Goal</button>
+            </div>
+            <div class="goals-list" id="goalsContainer">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Financial Education & Articles -->
+            <div class="section-row">
+              <h3>Smart Financing</h3>
+            </div>
+            <div class="article-banner" id="openArticleBtn">
+              <div class="article-badge">FEATURED GUIDE</div>
+              <h4>How Pay in 4 Boosts Your Purchasing Flexibility with 0% Interest</h4>
+              <p>Learn how to split large purchases into 4 bi-weekly payments without impacting credit scores.</p>
+              <div class="read-more">Read 3 min guide →</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: PAYMENTS -->
+        <section id="screen-payments" class="screen">
+          <div class="app-header">
+            <h2>Payments & Purchases</h2>
+            <button class="pill-action-btn" id="resellHeaderBtn">Resell</button>
+          </div>
+          <div class="screen-scrollable">
+            <!-- Filter chips -->
+            <div class="filter-chips" id="paymentsFilterChips">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="active">Active</button>
+              <button class="chip" data-filter="upcoming">Upcoming</button>
+              <button class="chip" data-filter="overdue">Overdue</button>
+              <button class="chip" data-filter="paid">Paid</button>
+            </div>
+
+            <!-- Purchases list -->
+            <div class="purchases-list" id="purchasesListContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: WALLET -->
+        <section id="screen-wallet" class="screen">
+          <div class="app-header">
+            <h2>Digital Wallet</h2>
+            <button class="icon-btn" id="scanQrBtn" title="Scan QR Code">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
+            </button>
+          </div>
+          <div class="screen-scrollable">
+            <!-- Wallet Cards Container -->
+            <div class="wallet-virtual-preview" id="walletCardPreview">
+              <!-- Re-uses Card component -->
+            </div>
+
+            <div class="section-row">
+              <h3>Loyalty Cards</h3>
+              <button class="btn-text-icon" id="addLoyaltyBtn">+ Add Card</button>
+            </div>
+            <div class="loyalty-list" id="loyaltyListContainer">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="section-row">
+              <h3>Stored Gift Cards</h3>
+              <button class="btn-text-icon" id="buyGiftCardBtn">Buy Card</button>
+            </div>
+            <div class="giftcards-list" id="giftCardsContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: AI ASSISTANT -->
+        <section id="screen-ai" class="screen">
+          <div class="app-header">
+            <div class="ai-header-badge">
+              <span class="ai-spark">✨</span>
+              <h2>PayLater AI Assistant</h2>
+            </div>
+            <button class="icon-btn" id="clearChatBtn" title="Clear Chat">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+          <div class="ai-chat-area">
+            <div class="quick-chips-bar" id="quickQuestionsBar">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="chat-messages-container" id="chatMessagesContainer">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="chat-input-bar">
+              <input type="text" id="aiChatInput" placeholder="Ask about payments, limits, savings...">
+              <button id="aiSendBtn" class="ai-send-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: MORE / SETTINGS -->
+        <section id="screen-more" class="screen">
+          <div class="app-header">
+            <h2>More & Settings</h2>
+          </div>
+          <div class="screen-scrollable">
+            <!-- Profile Card -->
+            <div class="user-profile-card">
+              <div class="user-avatar">S</div>
+              <div class="user-meta">
+                <div class="user-name-row">
+                  <h4>Sahil Sharma</h4>
+                  <span class="badge-plus">PLUS</span>
+                </div>
+                <p>+91 98765 43210</p>
+                <p class="user-email">sahil@example.com</p>
+              </div>
+            </div>
+
+            <!-- Financial Services Section -->
+            <div class="menu-group">
+              <label class="group-title">SERVICES & PLANS</label>
+              <div class="menu-item" id="openTravelPlansBtn">
+                <div class="menu-icon purple-bg">✈️</div>
+                <div class="menu-text">
+                  <div class="menu-label">Travel eSIM Plans</div>
+                  <div class="menu-desc">Dubai, Switzerland, Thailand 5G roaming</div>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+              <div class="menu-item" id="openMobilePlansBtn">
+                <div class="menu-icon blue-bg">📱</div>
+                <div class="menu-text">
+                  <div class="menu-label">Mobile Recharge Plans</div>
+                  <div class="menu-desc">Jio, Airtel & Vi 5G with PayLater</div>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+              <div class="menu-item" id="openInsightsBtn">
+                <div class="menu-icon green-bg">📊</div>
+                <div class="menu-text">
+                  <div class="menu-label">Insights & Spending Analytics</div>
+                  <div class="menu-desc">Category charts, repayment rates</div>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+            </div>
+
+            <!-- Preferences Section -->
+            <div class="menu-group">
+              <label class="group-title">PREFERENCES & SECURITY</label>
+              <div class="menu-item switch-item">
+                <div class="menu-icon dark-bg">🌙</div>
+                <div class="menu-text">
+                  <div class="menu-label">Dark Theme</div>
+                  <div class="menu-desc">Reduce screen glare</div>
+                </div>
+                <input type="checkbox" id="darkThemeSwitch" class="toggle-checkbox">
+              </div>
+              <div class="menu-item switch-item">
+                <div class="menu-icon gold-bg">👁️</div>
+                <div class="menu-text">
+                  <div class="menu-label">Hide Purchasing Power</div>
+                  <div class="menu-desc">Mask available limit on Home</div>
+                </div>
+                <input type="checkbox" id="hidePowerSwitch" class="toggle-checkbox">
+              </div>
+              <div class="menu-item switch-item">
+                <div class="menu-icon teal-bg">🔄</div>
+                <div class="menu-text">
+                  <div class="menu-label">Autopay Installments</div>
+                  <div class="menu-desc">Auto-deduct on due date</div>
+                </div>
+                <input type="checkbox" id="autopaySwitch" class="toggle-checkbox" checked>
+              </div>
+            </div>
+
+            <!-- Support & Feedback -->
+            <div class="menu-group">
+              <label class="group-title">HELP & SUPPORT</label>
+              <div class="menu-item" id="openFaqBtn">
+                <div class="menu-icon gray-bg">❓</div>
+                <div class="menu-text">
+                  <div class="menu-label">Help Center & FAQ</div>
+                  <div class="menu-desc">Policies, terms, guides</div>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+              <div class="menu-item" id="openSupportBtn">
+                <div class="menu-icon purple-bg">💬</div>
+                <div class="menu-text">
+                  <div class="menu-label">Chat with Customer Care</div>
+                  <div class="menu-desc">24/7 dedicated support team</div>
+                </div>
+                <span class="chevron">›</span>
+              </div>
+              <div class="menu-item danger" id="resetDemoBtn">
+                <div class="menu-icon red-bg">⚠️</div>
+                <div class="menu-text">
+                  <div class="menu-label">Reset Prototype Data</div>
+                  <div class="menu-desc">Restore original seeds</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation Bar (5 tabs) -->
+      <nav class="bottom-nav">
+        <button class="nav-tab active" data-target="screen-home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-tab" data-target="screen-payments">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-tab" data-target="screen-wallet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span>Wallet</span>
+        </button>
+        <button class="nav-tab" data-target="screen-ai">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          <span>AI Assistant</span>
+        </button>
+        <button class="nav-tab" data-target="screen-more">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          <span>More</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODALS CONTAINER -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">Select Payment Plan</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="checkoutBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- PIN Auth Modal -->
+    <div id="pinModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Enter Payment PIN</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">Enter your 4-digit security PIN to authorize this transaction (Demo PIN: <strong>1234</strong>)</p>
+        <div class="pin-inputs">
+          <input type="password" maxlength="1" class="pin-digit" autofocus>
+          <input type="password" maxlength="1" class="pin-digit">
+          <input type="password" maxlength="1" class="pin-digit">
+          <input type="password" maxlength="1" class="pin-digit">
+        </div>
+        <div id="pinErrorMsg" class="error-text hidden">Incorrect PIN. Try 1234.</div>
+        <button id="confirmPinBtn" class="primary-btn">Authorize Payment</button>
+      </div>
+    </div>
+
+    <!-- Add Savings Goal Modal -->
+    <div id="goalModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Create Savings Goal</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Choose a Preset Goal:</label>
+        <div class="goal-presets-grid" id="goalPresetsGrid">
+          <button class="preset-btn" data-preset="dubai">✈️ Dubai (₹1.5L)</button>
+          <button class="preset-btn" data-preset="swiss">🏔️ Swiss (₹2.5L)</button>
+          <button class="preset-btn" data-preset="thai">🏝️ Thailand (₹80k)</button>
+          <button class="preset-btn" data-preset="car">🚗 Car (₹5L)</button>
+          <button class="preset-btn" data-preset="bike">⚡ Bike (₹1.2L)</button>
+        </div>
+        <div class="form-group">
+          <label>Goal Name</label>
+          <input type="text" id="goalNameInput" placeholder="e.g. Switzerland Summer Vacation">
+        </div>
+        <div class="form-group">
+          <label>Target Amount (₹)</label>
+          <input type="number" id="goalTargetInput" placeholder="250000">
+        </div>
+        <div class="form-group">
+          <label>Initial Deposit (₹)</label>
+          <input type="number" id="goalInitialInput" placeholder="25000">
+        </div>
+        <button id="saveGoalBtn" class="primary-btn">Create Goal</button>
+      </div>
+    </div>
+
+    <!-- Generic Info Modal -->
+    <div id="infoModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Information</h3>
+        <button class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

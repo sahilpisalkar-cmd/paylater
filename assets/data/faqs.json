@@ -1,0 +1,44 @@
+[
+  {
+    "id": "faq_1",
+    "question": "How does Pay in 4 work?",
+    "keywords": ["pay in 4", "how it works", "split", "installments", "4 payments"],
+    "answer": "Pay in 4 splits your purchase into 4 equal bi-weekly payments with 0% interest and 0 hidden fees. You pay the first 25% down at checkout today, and the remaining 3 payments are automatically charged every 14 days (Week 2, Week 4, and Week 6)."
+  },
+  {
+    "id": "faq_2",
+    "question": "What is my purchasing power / credit limit?",
+    "keywords": ["limit", "purchasing power", "available balance", "credit limit", "how much can i spend"],
+    "answer": "Your purchasing power is your estimated available spend limit calculated dynamically by PayLater's smart eligibility engine. It starts at ₹75,000 for approved users and increases as you pay installments on time. You can hide or show this figure anytime in Settings."
+  },
+  {
+    "id": "faq_3",
+    "question": "What's due this week?",
+    "keywords": ["due this week", "upcoming", "due date", "when to pay", "pending installment"],
+    "answer": "You can view all upcoming installments in the 'Payments' tab. Tap on any active purchase to see exact due dates, amounts, or use 'Pay Early' with your payment PIN to settle ahead of schedule and unlock extra cashback!"
+  },
+  {
+    "id": "faq_4",
+    "question": "How do Savings Goals work?",
+    "keywords": ["savings", "goals", "save money", "dubai", "switzerland", "thailand", "car", "bike"],
+    "answer": "Savings Goals let you set targets for dream trips (Dubai, Switzerland, Thailand) or vehicles (Car, Bike). You can deposit funds manually or schedule weekly/monthly ledger contributions. PayLater celebrates your milestones at 25%, 50%, 75%, and 100%!"
+  },
+  {
+    "id": "faq_5",
+    "question": "What is Pay in 30?",
+    "keywords": ["pay in 30", "30 days", "pay later 30"],
+    "answer": "Pay in 30 allows you to complete smaller purchases (like food delivery on Zomato/Swiggy or groceries on Blinkit) without paying anything today. You pay the full single bill within 30 days at 0% interest."
+  },
+  {
+    "id": "faq_6",
+    "question": "How do Monthly Installments work?",
+    "keywords": ["monthly installments", "emi", "longer terms", "apr", "interest", "3 to 36 months"],
+    "answer": "For larger purchases like smartphones, laptops, and luxury travel, Monthly Installments let you spread payments across 3, 6, 12, 18, 24, or 36 months. Interest rates range between 0% and 18% APR depending on merchant partner offers."
+  },
+  {
+    "id": "faq_7",
+    "question": "How does the virtual PayLater Card work?",
+    "keywords": ["card", "virtual card", "paylater card", "freeze card", "cvv"],
+    "answer": "The PayLater Virtual Card is an instant digital card stored in your Wallet. You can reveal your 16-digit number, expiry date, and CVV using your payment PIN, and copy details to shop online anywhere."
+  }
+]

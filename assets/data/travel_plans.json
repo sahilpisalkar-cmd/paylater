@@ -1,0 +1,46 @@
+[
+  {
+    "id": "travel_dubai",
+    "destination": "Dubai (United Arab Emirates)",
+    "flag": "🇦🇪",
+    "durationDays": 10,
+    "dataAllowance": "15 GB High-Speed 5G",
+    "price": 1850,
+    "provider": "eSIM Go Dubai",
+    "savingsGoalTemplateId": "goal_dubai",
+    "features": ["Instant QR eSIM Activation", "Unlimited local incoming calls", "Hotspot tethering allowed"]
+  },
+  {
+    "id": "travel_switzerland",
+    "destination": "Switzerland (Swiss Alps & Zurich)",
+    "flag": "🇨🇭",
+    "durationDays": 14,
+    "dataAllowance": "20 GB High-Speed 5G",
+    "price": 2890,
+    "provider": "Swisscom Partner eSIM",
+    "savingsGoalTemplateId": "goal_switzerland",
+    "features": ["Covers Geneva, Zurich, Interlaken, Zermatt", "Ultra-fast Alpine 5G", "No roaming surcharges"]
+  },
+  {
+    "id": "travel_thailand",
+    "destination": "Thailand (Bangkok, Phuket, Krabi)",
+    "flag": "🇹🇭",
+    "durationDays": 8,
+    "dataAllowance": "Unlimited 5G Data",
+    "price": 1150,
+    "provider": "AIS Tourist 5G eSIM",
+    "savingsGoalTemplateId": "goal_thailand",
+    "features": ["Max speed nationwide coverage", "15 mins free calls to India", "Direct WhatsApp support"]
+  },
+  {
+    "id": "travel_europe",
+    "destination": "Europe All-Inclusive (33 Countries)",
+    "flag": "🇪🇺",
+    "durationDays": 30,
+    "dataAllowance": "25 GB Europe-wide",
+    "price": 3499,
+    "provider": "EuroConnect eSIM",
+    "savingsGoalTemplateId": "goal_custom",
+    "features": ["Works across France, Italy, Germany, Spain", "Auto-switch to strongest network"]
+  }
+]

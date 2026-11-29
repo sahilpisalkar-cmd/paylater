@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PayLater - Buy Now Pay Later & Savings Goals Mobile App</title>
+  <style>
+    :root {
+      --primary: #6C2BD9;
+      --primary-light: #7C3AED;
+      --primary-dark: #4C1D95;
+      --primary-subtle: #EDE9FE;
+      --accent-cyan: #06B6D4;
+      --accent-mint: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #EF4444;
+
+      --bg-page: #0F172A;
+      --bg-surface: #FFFFFF;
+      --bg-main: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E8F0;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 10px 25px rgba(0,0,0,0.08);
+      --shadow-purple: 0 12px 28px rgba(108, 43, 217, 0.28);
+    }
+
+    body.dark-mode {
+      --bg-surface: #0B1120;
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --border-color: #334155;
+
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --primary-subtle: #2E1065;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: #090D16;
+      background-image: radial-gradient(circle at 50% 20%, rgba(108, 43, 217, 0.18) 0%, transparent 60%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+
+    /* Top Workspace Header */
+    .top-bar {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-brand-svg {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(108, 43, 217, 0.4);
+    }
+
+    .brand-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+
+    .brand-title h1 span {
+      color: #A855F7;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .header-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .header-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #A855F7;
+    }
+
+    .header-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .header-pill.primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Main Container with Mobile Frame and Side Showcase */
+    .main-layout {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    /* Device Mockup */
+    .device-wrapper {
+      width: 410px;
+      height: 844px;
+      background: var(--bg-surface);
+      border-radius: 50px;
+      border: 10px solid #1E293B;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      color: var(--text-main);
+    }
+
+    /* Device Notch */
+    .device-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 24px;
+      background: #1E293B;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .notch-speaker {
+      width: 46px;
+      height: 4px;
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .notch-camera {
+      width: 10px;
+      height: 10px;
+      background: #0F172A;
+      border-radius: 50%;
+      border: 1px solid #334155;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 90;
+      color: var(--text-main);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    /* App Screens Viewport */
+    .app-screen-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .app-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      background: var(--bg-surface);
+    }
+
+    .app-screen.active {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .screen-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 24px;
+      scrollbar-width: none;
+    }
+    .screen-content::-webkit-scrollbar { display: none; }
+
+    /* App Headers */
+    .app-inner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .app-inner-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo-sq {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #7C3AED, #4C1D95);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(108, 43, 217, 0.3);
+    }
+
+    .app-inner-brand h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .app-inner-brand h2 span {
+      color: var(--primary);
+    }
+
+    .icon-btn-round {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-rose);
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-surface);
+    }
+
+    /* Search Bar */
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .search-input-wrap svg {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .search-input-wrap input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    /* Purchasing Power Master Card */
+    .purchasing-card {
+      background: linear-gradient(135deg, #6C2BD9 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-purple);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-sub-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #E9D5FF;
+    }
+
+    .mask-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      border-radius: var(--radius-full);
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .mask-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .limit-value {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 8px 0 14px;
+      letter-spacing: -1px;
+    }
+
+    .card-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cashback-chip {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .zero-apr-tag {
+      font-size: 11px;
+      color: #DDD6FE;
+      font-weight: 600;
+    }
+
+    /* Virtual Card */
+    .virtual-card-box {
+      margin-bottom: 22px;
+    }
+
+    .virtual-card {
+      height: 194px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #3B82F6 100%);
+      color: #FFFFFF;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 30px rgba(99, 102, 241, 0.35);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .virtual-card.frozen {
+      background: linear-gradient(135deg, #64748B 0%, #475569 100%) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .vc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vc-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vc-chip-gold {
+      width: 28px;
+      height: 20px;
+      background: linear-gradient(135deg, #FCD34D, #F59E0B);
+      border-radius: 4px;
+    }
+
+    .vc-brand span {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .vc-status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.5px;
+    }
+
+    .vc-card-number {
+      font-family: "SF Mono", Monaco, Consolas, monospace;
+      font-size: 19px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+    }
+
+    .vc-bottom {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .vc-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vc-col label {
+      font-size: 8px;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 1px;
+    }
+
+    .vc-col span {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .vc-actions-right {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .vc-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .vc-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+    /* Section Titles */
+    .content-section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+
+    .content-section-title h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .action-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-light);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Stores Carousel */
+    .stores-horizontal {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .stores-horizontal::-webkit-scrollbar { display: none; }
+
+    .store-box {
+      min-width: 132px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .store-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .store-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .store-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .cashback-tag {
+      font-size: 9px;
+      font-weight: 700;
+      background: #D1FAE5;
+      color: #065F46;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .store-name-text {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .store-sub-text {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Savings Goals List */
+    .goal-card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .goal-card-item:hover { border-color: var(--primary); }
+
+    .goal-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-emoji { font-size: 24px; }
+
+    .goal-meta { flex: 1; }
+
+    .goal-name-header {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .goal-amounts-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .goal-percent-badge {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-light);
+    }
+
+    .goal-progress-track {
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .goal-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    /* Filter Chips */
+    .chips-carousel {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips-carousel::-webkit-scrollbar { display: none; }
+
+    .filter-chip-btn {
+      padding: 6px 14px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .filter-chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Purchases List */
+    .purchase-entry {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .purchase-header-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .purchase-store-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-badge-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .status-active { background: #DBEAFE; color: #1E40AF; }
+    .status-paid { background: #D1FAE5; color: #065F46; }
+    .status-overdue { background: #FEE2E2; color: #991B1B; }
+
+    .purchase-item-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .purchase-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .purchase-price-big {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .purchase-rem-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-light);
+    }
+
+    .installments-container {
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .installment-schedule-row {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .inst-indicator { margin-right: 8px; }
+    .inst-due-date { color: var(--text-muted); width: 90px; }
+    .inst-amount-text { font-weight: 600; }
+
+    .pay-early-btn {
+      margin-left: auto;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .pay-early-btn:hover { background: var(--primary-dark); }
+
+    /* AI Chat */
+    .ai-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-suggestions {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+    .chat-suggestions::-webkit-scrollbar { display: none; }
+
+    .prompt-chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-compose-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .chat-compose-bar input {
+      flex: 1;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .send-msg-btn {
+      background: var(--primary);
+      border: none;
+      color: #FFFFFF;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* User Profile Card */
+    .profile-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .profile-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary-subtle);
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .profile-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .list-group-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 0.8px;
+      margin: 18px 0 8px;
+    }
+
+    .menu-item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .menu-item-row:hover { background: var(--bg-main); }
+
+    .menu-icon-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .tile-purple { background: #EDE9FE; }
+    .tile-blue { background: #E0F2FE; }
+    .tile-green { background: #D1FAE5; }
+    .tile-dark { background: #334155; }
+    .tile-gold { background: #FEF3C7; }
+    .tile-teal { background: #CCFBF1; }
+
+    .menu-item-texts { flex: 1; }
+    .menu-item-texts .label { font-size: 14px; font-weight: 600; }
+    .menu-item-texts .sub { font-size: 11px; color: var(--text-muted); }
+
+    /* Bottom Navigation */
+    .bottom-navbar {
+      display: flex;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 8px 6px;
+      z-index: 80;
+    }
+
+    .nav-tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+
+    .nav-tab-item span {
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .nav-tab-item.active {
+      color: var(--primary-light);
+    }
+
+    /* Side Logo & Spec Panel */
+    .side-panel {
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 22px;
+      color: #FFFFFF;
+    }
+
+    .panel-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-hero-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .plan-specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+
+    .spec-row strong { color: #A855F7; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 20px;
+    }
+
+    .modal-backdrop.hidden, .modal-dialog.hidden {
+      display: none !important;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      width: 390px;
+      max-width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-top-bar h3 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-close-x {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--text-subtle);
+      cursor: pointer;
+    }
+
+    .pin-input-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .pin-box {
+      width: 50px;
+      height: 54px;
+      font-size: 24px;
+      text-align: center;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      outline: none;
+    }
+
+    .pin-box:focus { border-color: var(--primary); }
+
+    .btn-full-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.15s;
+    }
+
+    .btn-full-primary:hover { background: var(--primary-dark); }
+
+    .plan-card-selector {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .plan-card-selector.selected {
+      border-color: var(--primary);
+      background: var(--primary-subtle);
+    }
+
+    .plan-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .plan-card-details {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Branding & Control Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <!-- Embedded SVG Logo Icon -->
+      <svg class="app-brand-svg" viewBox="0 0 512 512" width="44" height="44">
+        <defs>
+          <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7C3AED" />
+            <stop offset="100%" stop-color="#4C1D95" />
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="120" fill="url(#hdrGrad)"/>
+        <!-- P Spine -->
+        <rect x="156" y="132" width="44" height="248" rx="22" fill="#FFFFFF"/>
+        <!-- P Upper Loop -->
+        <path d="M 178 132 C 240 132, 330 148, 330 220 C 330 286, 250 304, 180 304 C 168 304, 156 304, 156 304" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+        <!-- P Flex Forward Curve -->
+        <path d="M 230 218 C 278 218, 356 242, 356 312 C 356 358, 318 380, 268 380 C 224 380, 204 362, 196 350" fill="none" stroke="#E9D5FF" stroke-width="36" stroke-linecap="round"/>
+        <!-- Milestone Dots -->
+        <circle cx="340" cy="180" r="14" fill="#38BDF8"/>
+        <circle cx="372" cy="280" r="14" fill="#34D399"/>
+        <circle cx="280" cy="380" r="12" fill="#FBBF24"/>
+      </svg>
+      <div class="brand-title">
+        <h1>Pay<span>Later</span></h1>
+        <p>Offline-First BNPL & Savings Goals • Interactive HTML Edition</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="themeToggleBtn" class="header-pill">
+        <span id="themeEmoji">🌙</span> <span id="themeLabel">Dark Mode</span>
+      </button>
+      <button id="quickCheckoutHeaderBtn" class="header-pill primary">
+        <span>⚡</span> Checkout Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+    <!-- Interactive Smartphone Device Mockup -->
+    <div class="device-wrapper">
+      <!-- Notch -->
+      <div class="device-notch">
+        <div class="notch-speaker"></div>
+        <div class="notch-camera"></div>
+      </div>
+
+      <!-- Android Mobile Status Bar -->
+      <div class="status-bar">
+        <span id="statusClock">09:41</span>
+        <div class="status-icons">
+          <span>5G</span>
+          <span>●●●</span>
+          <span>98%</span>
+        </div>
+      </div>
+
+      <!-- App Viewport -->
+      <div class="app-screen-viewport">
+        <!-- 1. HOME SCREEN -->
+        <section id="screen-home" class="app-screen active">
+          <div class="app-inner-header">
+            <div class="app-inner-brand">
+              <div class="header-logo-sq">
+                <svg viewBox="0 0 100 100" width="20" height="20">
+                  <rect x="25" y="20" width="14" height="60" rx="7" fill="#FFF"/>
+                  <path d="M 32 20 C 52 20, 72 26, 72 44 C 72 62, 52 68, 32 68" fill="none" stroke="#FFF" stroke-width="14" stroke-linecap="round"/>
+                  <circle cx="72" cy="36" r="5" fill="#38BDF8"/>
+                </svg>
+              </div>
+              <h2>Pay<span>Later</span></h2>
+            </div>
+            <button class="icon-btn-round" id="notifBellBtn" title="Notifications">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span class="badge-dot"></span>
+            </button>
+          </div>
+
+          <div class="screen-content">
+            <!-- Search Bar -->
+            <div class="search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="liveSearchInput" placeholder="Search stores, brands, flights, electronics...">
+            </div>
+
+            <!-- Purchasing Power Card -->
+            <div class="purchasing-card">
+              <div class="card-top-row">
+                <span class="card-sub-label">AVAILABLE PURCHASING POWER</span>
+                <button class="mask-btn" id="maskToggleBtn" title="Show/Hide balance">
+                  <svg id="eyeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+              <div class="limit-value" id="limitDisplay">₹58,500</div>
+              <div class="card-bottom-row">
+                <div class="cashback-chip" id="cashbackBtn">
+                  <span>🎁</span>
+                  <span>Cashback: <strong id="cashbackAmount">₹1,240</strong></span>
+                </div>
+                <span class="zero-apr-tag">0% APR on Pay in 4</span>
+              </div>
+            </div>
+
+            <!-- Virtual Card -->
+            <div class="virtual-card-box">
+              <div class="virtual-card" id="vCardElement">
+                <div class="vc-top">
+                  <div class="vc-brand">
+                    <span class="vc-chip-gold"></span>
+                    <span>PayLater Virtual</span>
+                  </div>
+                  <span class="vc-status-pill" id="vCardStatus">ACTIVE</span>
+                </div>
+                <div class="vc-card-number" id="vCardNumber">4352 •••• •••• 8892</div>
+                <div class="vc-bottom">
+                  <div class="vc-col">
+                    <label>EXPIRES</label>
+                    <span>09/29</span>
+                  </div>
+                  <div class="vc-col">
+                    <label>CVV</label>
+                    <span id="vCardCvv">•••</span>
+                  </div>
+                  <div class="vc-actions-right">
+                    <button class="vc-btn" id="revealCardBtn">Reveal Details</button>
+                    <button class="vc-btn" id="freezeCardBtn" title="Freeze/Unfreeze">❄️</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stores Carousel -->
+            <div class="content-section-title">
+              <h3>Stores for you</h3>
+              <button class="action-link" id="storesSeeAll">See all</button>
+            </div>
+            <div class="stores-horizontal" id="storesList">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Savings Goals Section -->
+            <div class="content-section-title">
+              <h3>Savings Goals</h3>
+              <button class="action-link" id="openGoalModalBtn">+ New Goal</button>
+            </div>
+            <div id="goalsList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PAYMENTS SCREEN -->
+        <section id="screen-payments" class="app-screen">
+          <div class="app-inner-header">
+            <h2>Payments & Purchases</h2>
+            <button class="header-pill" id="resellActionBtn" style="padding:4px 10px; font-size:11px;">Resell</button>
+          </div>
+          <div class="screen-content">
+            <!-- Filter Chips -->
+            <div class="chips-carousel" id="statusFilterBar">
+              <button class="filter-chip-btn active" data-filter="all">All</button>
+              <button class="filter-chip-btn" data-filter="active">Active</button>
+              <button class="filter-chip-btn" data-filter="upcoming">Upcoming</button>
+              <button class="filter-chip-btn" data-filter="overdue">Overdue</button>
+              <button class="filter-chip-btn" data-filter="paid">Paid</button>
+            </div>
+            <!-- Purchases List -->
+            <div id="purchasesContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. WALLET SCREEN -->
+        <section id="screen-wallet" class="app-screen">
+          <div class="app-inner-header">
+            <h2>Digital Wallet</h2>
+            <button class="icon-btn-round" id="scanQrActionBtn" title="Scan QR Code">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
+            </button>
+          </div>
+          <div class="screen-content">
+            <div class="content-section-title">
+              <h3>Loyalty Cards</h3>
+              <button class="action-link" id="addLoyaltyActionBtn">+ Add Card</button>
+            </div>
+            <div id="loyaltyCardsContainer"></div>
+
+            <div class="content-section-title" style="margin-top:20px;">
+              <h3>My Gift Cards</h3>
+              <button class="action-link" id="buyGiftCardActionBtn">Buy Voucher</button>
+            </div>
+            <div id="giftCardsContainer"></div>
+          </div>
+        </section>
+
+        <!-- 4. AI ASSISTANT SCREEN -->
+        <section id="screen-ai" class="app-screen">
+          <div class="app-inner-header">
+            <div class="app-inner-brand">
+              <span style="font-size:20px;">✨</span>
+              <h2>AI Assistant</h2>
+            </div>
+            <button class="icon-btn-round" id="clearChatBtn" title="Clear Chat">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+          <div class="ai-wrapper">
+            <div class="chat-suggestions" id="chatChips"></div>
+            <div class="chat-log" id="chatLog"></div>
+            <div class="chat-compose-bar">
+              <input type="text" id="chatInputBox" placeholder="Ask about due dates, Pay in 4, limit...">
+              <button id="sendChatBtn" class="send-msg-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. MORE / SETTINGS SCREEN -->
+        <section id="screen-more" class="app-screen">
+          <div class="app-inner-header">
+            <h2>More & Settings</h2>
+          </div>
+          <div class="screen-content">
+            <!-- Profile -->
+            <div class="profile-card-top">
+              <div class="profile-circle">S</div>
+              <div class="profile-info">
+                <h4>Sahil Sharma</h4>
+                <p>+91 98765 43210</p>
+                <p>sahil@example.com</p>
+              </div>
+            </div>
+
+            <!-- Financial Services -->
+            <label class="list-group-label">SERVICES & PLANS</label>
+            <div class="menu-item-row" id="moreTravelBtn">
+              <div class="menu-icon-tile tile-purple">✈️</div>
+              <div class="menu-item-texts">
+                <div class="label">Travel eSIM Plans</div>
+                <div class="sub">Dubai, Switzerland, Thailand 5G roaming</div>
+              </div>
+              <span style="color:var(--text-subtle);">›</span>
+            </div>
+
+            <div class="menu-item-row" id="moreMobileBtn">
+              <div class="menu-icon-tile tile-blue">📱</div>
+              <div class="menu-item-texts">
+                <div class="label">Mobile Recharge Plans</div>
+                <div class="sub">Jio, Airtel & Vi 5G with PayLater</div>
+              </div>
+              <span style="color:var(--text-subtle);">›</span>
+            </div>
+
+            <div class="menu-item-row" id="moreInsightsBtn">
+              <div class="menu-icon-tile tile-green">📊</div>
+              <div class="menu-item-texts">
+                <div class="label">Insights & Spending Analytics</div>
+                <div class="sub">Repayment trust score: 98/100</div>
+              </div>
+              <span style="color:var(--text-subtle);">›</span>
+            </div>
+
+            <!-- Preferences -->
+            <label class="list-group-label">PREFERENCES</label>
+            <div class="menu-item-row" id="moreDarkToggle">
+              <div class="menu-icon-tile tile-dark">🌙</div>
+              <div class="menu-item-texts">
+                <div class="label">Toggle Theme</div>
+                <div class="sub">Switch light & dark mode</div>
+              </div>
+            </div>
+
+            <div class="menu-item-row" id="moreMaskToggle">
+              <div class="menu-icon-tile tile-gold">👁️</div>
+              <div class="menu-item-texts">
+                <div class="label">Mask Purchasing Power</div>
+                <div class="sub">Hide balance on Home screen</div>
+              </div>
+            </div>
+
+            <!-- Support -->
+            <label class="list-group-label">SUPPORT & FAQ</label>
+            <div class="menu-item-row" id="moreFaqBtn">
+              <div class="menu-icon-tile tile-teal">❓</div>
+              <div class="menu-item-texts">
+                <div class="label">Help Center & FAQ</div>
+                <div class="sub">Payment rules, interest rates, returns</div>
+              </div>
+              <span style="color:var(--text-subtle);">›</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 5-Tab Bottom Navigation -->
+      <nav class="bottom-navbar">
+        <button class="nav-tab-item active" data-screen="screen-home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-payments">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-wallet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span>Wallet</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-ai">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          <span>AI</span>
+        </button>
+        <button class="nav-tab-item" data-screen="screen-more">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          <span>More</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Side Showcase & Brand Suite -->
+    <aside class="side-panel">
+      <!-- Logo Suite Card -->
+      <div class="panel-card">
+        <h3>🎨 Brand Identity & Logo Suite</h3>
+        <div class="logo-hero-display">
+          <!-- Full Horizontal Brand SVG -->
+          <svg viewBox="0 0 540 140" width="300" height="78">
+            <defs>
+              <linearGradient id="sideIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#4C1D95" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(15, 15)">
+              <rect width="110" height="110" rx="28" fill="url(#sideIconGrad)"/>
+              <rect x="38" y="28" width="11" height="54" rx="5" fill="#FFFFFF"/>
+              <path d="M 44 28 C 64 28, 80 34, 80 50 C 80 66, 64 72, 44 72" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 58 50 C 70 50, 86 58, 86 74 C 86 86, 76 90, 62 90" fill="none" stroke="#E9D5FF" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="80" cy="40" r="3" fill="#38BDF8"/>
+              <circle cx="88" cy="66" r="3" fill="#34D399"/>
+            </g>
+            <g transform="translate(145, 84)">
+              <text font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Pay</text>
+              <text x="108" font-size="56" font-weight="800" fill="#A855F7" letter-spacing="-1">Later</text>
+              <text x="4" y="25" font-size="12" font-weight="700" fill="#94A3B8" letter-spacing="2.4">BUY NOW • SAVE SMARTER</text>
+            </g>
+          </svg>
+        </div>
+        <p style="font-size:12px; color:#94A3B8; line-height:1.5; margin-bottom:12px;">
+          The stylized geometric <strong>'P'</strong> blends a stable financial spine with forward-split installment loops and savings milestone badges.
+        </p>
+        <div class="color-swatches">
+          <div class="swatch" style="background:#6C2BD9;">#6C2BD9<br>Royal Purple</div>
+          <div class="swatch" style="background:#7C3AED;">#7C3AED<br>Electric Violet</div>
+          <div class="swatch" style="background:#4C1D95;">#4C1D95<br>Midnight Purple</div>
+          <div class="swatch" style="background:#10B981;">#10B981<br>Mint Cashback</div>
+          <div class="swatch" style="background:#06B6D4;">#06B6D4<br>Cyan Milestone</div>
+          <div class="swatch" style="background:#F59E0B;">#F59E0B<br>Gold Rewards</div>
+        </div>
+      </div>
+
+      <!-- BNPL Specifications Card -->
+      <div class="panel-card">
+        <h3>⚡ 4 Repayment Options</h3>
+        <div class="plan-specs-list">
+          <div class="spec-row">
+            <span>Pay in 4</span>
+            <strong>4x @ 0% APR (Bi-weekly)</strong>
+          </div>
+          <div class="spec-row">
+            <span>Pay in 30</span>
+            <strong>30 Days Deferred @ 0%</strong>
+          </div>
+          <div class="spec-row">
+            <span>Monthly EMI</span>
+            <strong>3 - 36 Mos @ 14% APR</strong>
+          </div>
+          <div class="spec-row">
+            <span>Pay Now</span>
+            <strong>100% Upfront (0%)</strong>
+          </div>
+          <div class="spec-row">
+            <span>Purchasing Power</span>
+            <strong>₹75,000 Starting Limit</strong>
+          </div>
+          <div class="spec-row">
+            <span>Savings Presets</span>
+            <strong>Dubai, Swiss, Thai, Car, Bike</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODALS -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <!-- 1. Checkout Simulator Modal -->
+    <div id="checkoutDialog" class="modal-dialog hidden">
+      <div class="modal-top-bar">
+        <h3>Select Payment Plan</h3>
+        <button class="modal-close-x">&times;</button>
+      </div>
+      <div id="checkoutDialogContent"></div>
+    </div>
+
+    <!-- 2. PIN Authorization Modal -->
+    <div id="pinDialog" class="modal-dialog hidden">
+      <div class="modal-top-bar">
+        <h3>Enter Payment PIN</h3>
+        <button class="modal-close-x">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+        Enter your 4-digit security PIN to authorize (Demo PIN: <strong>1234</strong>)
+      </p>
+      <div class="pin-input-group">
+        <input type="password" maxlength="1" class="pin-box" autofocus>
+        <input type="password" maxlength="1" class="pin-box">
+        <input type="password" maxlength="1" class="pin-box">
+        <input type="password" maxlength="1" class="pin-box">
+      </div>
+      <div id="pinErrorAlert" style="color:var(--accent-rose); font-size:12px; text-align:center; display:none; margin-bottom:10px;">
+        Incorrect PIN. Try 1234.
+      </div>
+      <button id="pinSubmitBtn" class="btn-full-primary">Authorize</button>
+    </div>
+
+    <!-- 3. Add Savings Goal Modal -->
+    <div id="goalDialog" class="modal-dialog hidden">
+      <div class="modal-top-bar">
+        <h3>Create Savings Goal</h3>
+        <button class="modal-close-x">&times;</button>
+      </div>
+      <label style="font-size:12px; font-weight:700; margin-bottom:6px; display:block;">PRESET DESTINATIONS & GOALS:</label>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+        <button class="preset-pill" data-name="Trip to Dubai 🇦🇪" data-target="150000" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); font-size:11px; cursor:pointer;">✈️ Dubai (₹1.5L)</button>
+        <button class="preset-pill" data-name="Switzerland Vacation 🇨🇭" data-target="250000" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); font-size:11px; cursor:pointer;">🏔️ Swiss (₹2.5L)</button>
+        <button class="preset-pill" data-name="Thailand Getaway 🇹🇭" data-target="80000" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); font-size:11px; cursor:pointer;">🏝️ Thailand (₹80k)</button>
+        <button class="preset-pill" data-name="New Car Down Payment 🚗" data-target="500000" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); font-size:11px; cursor:pointer;">🚗 Car (₹5L)</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Goal Name</label>
+        <input type="text" id="customGoalName" placeholder="e.g. Dubai Dream Trip" style="width:100%; padding:9px 12px; border:1px solid var(--border-color); border-radius:8px; font-size:13px; background:var(--bg-main); color:var(--text-main);">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Target Amount (₹)</label>
+        <input type="number" id="customGoalTarget" placeholder="150000" style="width:100%; padding:9px 12px; border:1px solid var(--border-color); border-radius:8px; font-size:13px; background:var(--bg-main); color:var(--text-main);">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Initial Deposit (₹)</label>
+        <input type="number" id="customGoalInitial" placeholder="10000" style="width:100%; padding:9px 12px; border:1px solid var(--border-color); border-radius:8px; font-size:13px; background:var(--bg-main); color:var(--text-main);">
+      </div>
+      <button id="saveGoalBtn" class="btn-full-primary">Create Savings Goal</button>
+    </div>
+
+    <!-- 4. General Info Modal -->
+    <div id="infoDialog" class="modal-dialog hidden">
+      <div class="modal-top-bar">
+        <h3 id="infoDialogTitle">Information</h3>
+        <button class="modal-close-x">&times;</button>
+      </div>
+      <div id="infoDialogBody"></div>
+    </div>
+  </div>
+
+  <!-- Embedded JS Application Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- App State ---
+      const appState = {
+        user: {
+          name: 'Sahil Sharma',
+          mobile: '+91 98765 43210',
+          email: 'sahil@example.com',
+          purchasingPower: 58500,
+          cashback: 1240,
+          isMasked: false,
+          isFrozen: false,
+          isRevealed: false,
+          cardNumber: '4352 •••• •••• 8892',
+          revealedNumber: '4352 8841 9920 8892',
+          cvv: '742',
+          pin: '1234'
+        },
+        currentFilter: 'all',
+        stores: [
+          { id: 'st_1', name: 'Amazon India', cat: 'Electronics & Home', cb: 4.5, icon: '📦' },
+          { id: 'st_2', name: 'Flipkart', cat: 'Fashion & Mobiles', cb: 5.0, icon: '🛍️' },
+          { id: 'st_3', name: 'Meesho', cat: 'Budget Outfits', cb: 6.5, icon: '👗' },
+          { id: 'st_4', name: 'Zomato', cat: 'Dining & Food', cb: 8.0, icon: '🍕' },
+          { id: 'st_5', name: 'Swiggy', cat: '10m Groceries', cb: 7.5, icon: '⚡' },
+          { id: 'st_6', name: 'Airbnb', cat: 'Holiday Stays', cb: 3.5, icon: '🏡' },
+        ],
+        goals: [
+          { id: 'g_1', name: 'Trip to Dubai 🇦🇪', target: 150000, saved: 65000, icon: '✈️' },
+          { id: 'g_2', name: 'New Car Down Payment 🚗', target: 500000, saved: 125000, icon: '🚗' },
+        ],
+        purchases: [
+          {
+            id: 'p_1',
+            store: 'Amazon India',
+            item: 'Sony WH-1000XM5 Wireless Headphones',
+            amount: 28990,
+            status: 'active',
+            installments: [
+              { date: '10 Nov 2026', amount: 7247.5, status: 'paid' },
+              { date: '24 Nov 2026', amount: 7247.5, status: 'paid' },
+              { date: '08 Dec 2026', amount: 7247.5, status: 'upcoming' },
+              { date: '22 Dec 2026', amount: 7247.5, status: 'upcoming' },
+            ]
+          },
+          {
+            id: 'p_2',
+            store: 'Flipkart',
+            item: 'Nike Air Zoom Pegasus 41 Shoes',
+            amount: 11495,
+            status: 'active',
+            installments: [
+              { date: '15 Nov 2026', amount: 2873.75, status: 'paid' },
+              { date: '29 Nov 2026', amount: 2873.75, status: 'upcoming' },
+              { date: '13 Dec 2026', amount: 2873.75, status: 'upcoming' },
+              { date: '27 Dec 2026', amount: 2873.75, status: 'upcoming' },
+            ]
+          },
+          {
+            id: 'p_3',
+            store: 'Zomato',
+            item: 'Sushi & Gourmet Dinner for 2',
+            amount: 1450,
+            status: 'active',
+            installments: [
+              { date: '12 Dec 2026', amount: 1450, status: 'upcoming' },
+            ]
+          },
+          {
+            id: 'p_4',
+            store: 'Amazon India',
+            item: 'Apple AirPods Pro (2nd Gen)',
+            amount: 24900,
+            status: 'paid',
+            installments: [
+              { date: '01 Oct 2026', amount: 6225, status: 'paid' },
+              { date: '15 Oct 2026', amount: 6225, status: 'paid' },
+              { date: '29 Oct 2026', amount: 6225, status: 'paid' },
+              { date: '12 Nov 2026', amount: 6225, status: 'paid' },
+            ]
+          }
+        ],
+        loyaltyCards: [
+          { id: 'l_1', name: 'Starbucks Rewards', num: '6014 •••• 0921' },
+          { id: 'l_2', name: 'Shoppers Stop Citizen', num: '7721 •••• 8109' },
+        ],
+        giftCards: [
+          { id: 'gc_1', brand: 'Amazon Pay Gift Card', amount: 2000, code: 'AMZN-8910-KLPQ' },
+          { id: 'gc_2', brand: 'Zomato Dining Card', amount: 500, code: 'ZOMATO-EAT-500' },
+        ],
+        chatMessages: [
+          { role: 'bot', text: "Hi Sahil! 👋 I'm your PayLater AI Assistant. Ask me anything about your upcoming installments, credit limit, savings goals, or virtual card." }
+        ]
+      };
+
+      // Currency Formatter
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      // Time clock
+      function updateClock() {
+        const d = new Date();
+        const hrs = String(d.getHours()).padStart(2, '0');
+        const mins = String(d.getMinutes()).padStart(2, '0');
+        const el = document.getElementById('statusClock');
+        if (el) el.innerText = `${hrs}:${mins}`;
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // --- Navigation Tabs ---
+      const tabButtons = document.querySelectorAll('.nav-tab-item');
+      const screens = document.querySelectorAll('.app-screen');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => b.classList.remove('active'));
+          screens.forEach(s => s.classList.remove('active'));
+
+          btn.classList.add('active');
+          const target = btn.dataset.screen;
+          const targetEl = document.getElementById(target);
+          if (targetEl) targetEl.classList.add('active');
+        });
+      });
+
+      // --- Theme Toggle ---
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const moreDarkToggle = document.getElementById('moreDarkToggle');
+      function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        document.getElementById('themeEmoji').innerText = isDark ? '☀️' : '🌙';
+        document.getElementById('themeLabel').innerText = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+      themeBtn.addEventListener('click', toggleTheme);
+      moreDarkToggle.addEventListener('click', toggleTheme);
+
+      // --- Purchasing Power & Mask ---
+      const limitDisplay = document.getElementById('limitDisplay');
+      const maskToggleBtn = document.getElementById('maskToggleBtn');
+      const moreMaskToggle = document.getElementById('moreMaskToggle');
+
+      function renderLimit() {
+        if (appState.user.isMasked) {
+          limitDisplay.innerText = '••••••';
+        } else {
+          limitDisplay.innerText = formatINR(appState.user.purchasingPower);
+        }
+      }
+      function toggleMask() {
+        appState.user.isMasked = !appState.user.isMasked;
+        renderLimit();
+      }
+      maskToggleBtn.addEventListener('click', toggleMask);
+      moreMaskToggle.addEventListener('click', toggleMask);
+
+      // --- Virtual Card ---
+      const vCard = document.getElementById('vCardElement');
+      const vCardNum = document.getElementById('vCardNumber');
+      const vCardCvv = document.getElementById('vCardCvv');
+      const vCardStatus = document.getElementById('vCardStatus');
+      const revealBtn = document.getElementById('revealCardBtn');
+      const freezeBtn = document.getElementById('freezeCardBtn');
+
+      function updateCardUI() {
+        if (appState.user.isFrozen) {
+          vCard.classList.add('frozen');
+          vCardStatus.innerText = 'FROZEN';
+          freezeBtn.innerText = '🔓';
+        } else {
+          vCard.classList.remove('frozen');
+          vCardStatus.innerText = 'ACTIVE';
+          freezeBtn.innerText = '❄️';
+        }
+
+        if (appState.user.isRevealed) {
+          vCardNum.innerText = appState.user.revealedNumber;
+          vCardCvv.innerText = appState.user.cvv;
+          revealBtn.innerText = 'Hide Details';
+        } else {
+          vCardNum.innerText = appState.user.cardNumber;
+          vCardCvv.innerText = '•••';
+          revealBtn.innerText = 'Reveal Details';
+        }
+      }
+
+      freezeBtn.addEventListener('click', () => {
+        appState.user.isFrozen = !appState.user.isFrozen;
+        updateCardUI();
+      });
+
+      revealBtn.addEventListener('click', () => {
+        if (!appState.user.isRevealed) {
+          openPinDialog(() => {
+            appState.user.isRevealed = true;
+            updateCardUI();
+          });
+        } else {
+          appState.user.isRevealed = false;
+          updateCardUI();
+        }
+      });
+
+      // --- Render Stores Carousel ---
+      const storesList = document.getElementById('storesList');
+      function renderStores() {
+        storesList.innerHTML = '';
+        appState.stores.forEach(st => {
+          const div = document.createElement('div');
+          div.className = 'store-box';
+          div.innerHTML = `
+            <div class="store-top">
+              <div class="store-emoji">${st.icon}</div>
+              <span class="cashback-tag">${st.cb}% CB</span>
+            </div>
+            <div class="store-name-text">${st.name}</div>
+            <div class="store-sub-text">${st.cat}</div>
+          `;
+          div.addEventListener('click', () => {
+            openCheckout({
+              store: st.name,
+              item: `Cart from ${st.name}`,
+              amount: 14990,
+              cbRate: st.cb
+            });
+          });
+          storesList.appendChild(div);
+        });
+      }
+
+      // --- Render Goals ---
+      const goalsList = document.getElementById('goalsList');
+      function renderGoals() {
+        goalsList.innerHTML = '';
+        appState.goals.forEach(g => {
+          const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
+          const card = document.createElement('div');
+          card.className = 'goal-card-item';
+          card.innerHTML = `
+            <div class="goal-row">
+              <span class="goal-emoji">${g.icon}</span>
+              <div class="goal-meta">
+                <div class="goal-name-header">${g.name}</div>
+                <div class="goal-amounts-sub">${formatINR(g.saved)} of ${formatINR(g.target)}</div>
+              </div>
+              <span class="goal-percent-badge">${pct}%</span>
+            </div>
+            <div class="goal-progress-track">
+              <div class="goal-progress-fill" style="width: ${pct}%"></div>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            const add = prompt(`Add savings contribution to "${g.name}":`, '5000');
+            if (add && !isNaN(add) && Number(add) > 0) {
+              const prev = g.saved;
+              g.saved += Number(add);
+              renderGoals();
+              if (prev < g.target && g.saved >= g.target) {
+                alert(`🎉 CONGRATULATIONS! You reached 100% of your ${g.name} goal!`);
+              } else {
+                alert(`Added ${formatINR(add)} to ${g.name}!`);
+              }
+            }
+          });
+          goalsList.appendChild(card);
+        });
+      }
+
+      // --- Render Purchases ---
+      const purchasesContainer = document.getElementById('purchasesContainer');
+      const filterBtns = document.querySelectorAll('#statusFilterBar .filter-chip-btn');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.currentFilter = btn.dataset.filter;
+          renderPurchases();
+        });
+      });
+
+      function renderPurchases() {
+        purchasesContainer.innerHTML = '';
+        const list = appState.currentFilter === 'all'
+          ? appState.purchases
+          : appState.purchases.filter(p => p.status === appState.currentFilter);
+
+        if (list.length === 0) {
+          purchasesContainer.innerHTML = `
+            <div style="text-align:center; padding: 40px 10px; color: var(--text-muted);">
+              <div style="font-size:36px; margin-bottom:8px;">🧾</div>
+              <div>No purchases in this status.</div>
+            </div>
+          `;
+          return;
+        }
+
+        list.forEach(p => {
+          const rem = p.installments
+            .filter(i => i.status !== 'paid')
+            .reduce((s, i) => s + i.amount, 0);
+
+          const card = document.createElement('div');
+          card.className = 'purchase-entry';
+
+          let timelineHtml = p.installments.map(inst => {
+            const isPaid = inst.status === 'paid';
+            return `
+              <div class="installment-schedule-row">
+                <span class="inst-indicator">${isPaid ? '🟢' : '⚪'}</span>
+                <span class="inst-due-date">${inst.date}</span>
+                <span class="inst-amount-text" style="${isPaid ? 'text-decoration:line-through; opacity:0.6;' : ''}">
+                  ${formatINR(inst.amount)}
+                </span>
+                ${!isPaid ? `<button class="pay-early-btn" data-pur="${p.id}" data-amt="${inst.amount}">Pay Early</button>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="purchase-header-line">
+              <span class="purchase-store-label">${p.store}</span>
+              <span class="status-badge-pill status-${p.status}">${p.status}</span>
+            </div>
+            <div class="purchase-item-name">${p.item}</div>
+            <div class="purchase-price-row">
+              <span class="purchase-price-big">${formatINR(p.amount)}</span>
+              ${rem > 0 ? `<span class="purchase-rem-text">Remaining: ${formatINR(rem)}</span>` : ''}
+            </div>
+            <div class="installments-container">${timelineHtml}</div>
+          `;
+          purchasesContainer.appendChild(card);
+        });
+
+        // Pay Early click binding
+        purchasesContainer.querySelectorAll('.pay-early-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const purId = e.target.dataset.pur;
+            const amt = Number(e.target.dataset.amt);
+
+            openPinDialog(() => {
+              const targetPur = appState.purchases.find(x => x.id === purId);
+              if (targetPur) {
+                const nextInst = targetPur.installments.find(i => i.status !== 'paid');
+                if (nextInst) {
+                  nextInst.status = 'paid';
+                  if (targetPur.installments.every(i => i.status === 'paid')) {
+                    targetPur.status = 'paid';
+                  }
+                  appState.user.purchasingPower += amt;
+                  appState.user.cashback += Math.round(amt * 0.01);
+                  renderLimit();
+                  renderPurchases();
+                  document.getElementById('cashbackAmount').innerText = formatINR(appState.user.cashback);
+                  alert(`Paid ${formatINR(amt)} successfully! 1% bonus cashback credited.`);
+                }
+              }
+            });
+          });
+        });
+      }
+
+      // --- Wallet Render ---
+      const loyaltyContainer = document.getElementById('loyaltyCardsContainer');
+      const giftCardsContainer = document.getElementById('giftCardsContainer');
+
+      function renderWallet() {
+        loyaltyContainer.innerHTML = '';
+        appState.loyaltyCards.forEach(c => {
+          const row = document.createElement('div');
+          row.className = 'goal-card-item';
+          row.style.display = 'flex';
+          row.style.alignItems = 'center';
+          row.style.gap = '12px';
+          row.innerHTML = `
+            <div style="width:38px; height:38px; border-radius:10px; background:var(--primary-subtle); display:flex; align-items:center; justify-content:center; color:var(--primary); font-size:18px;">💳</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:14px;">${c.name}</div>
+              <div style="font-size:12px; color:var(--text-muted); font-family:monospace;">${c.num}</div>
+            </div>
+            <button style="background:none; border:none; color:var(--accent-rose); cursor:pointer; font-size:16px;">🗑️</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            appState.loyaltyCards = appState.loyaltyCards.filter(x => x.id !== c.id);
+            renderWallet();
+          });
+          loyaltyContainer.appendChild(row);
+        });
+
+        giftCardsContainer.innerHTML = '';
+        appState.giftCards.forEach(gc => {
+          const row = document.createElement('div');
+          row.className = 'goal-card-item';
+          row.style.display = 'flex';
+          row.style.alignItems = 'center';
+          row.style.gap = '12px';
+          row.innerHTML = `
+            <div style="width:38px; height:38px; border-radius:10px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; color:#D97706; font-size:18px;">🎁</div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:14px;">${gc.brand}</div>
+              <div style="font-size:12px; color:var(--primary); font-weight:700; font-family:monospace;">${gc.code}</div>
+            </div>
+            <div style="font-weight:800; font-size:15px;">${formatINR(gc.amount)}</div>
+          `;
+          giftCardsContainer.appendChild(row);
+        });
+      }
+
+      // Add Loyalty Card
+      document.getElementById('addLoyaltyActionBtn').addEventListener('click', () => {
+        const store = prompt('Enter Store / Brand Name (e.g. Sephora, Reliance):');
+        if (!store) return;
+        const num = prompt('Enter Member ID or Card Number:');
+        if (!num) return;
+        appState.loyaltyCards.push({
+          id: 'l_' + Date.now(),
+          name: store,
+          num: num.slice(0, 4) + ' •••• ' + num.slice(-4)
+        });
+        renderWallet();
+      });
+
+      // Buy Gift Card
+      document.getElementById('buyGiftCardActionBtn').addEventListener('click', () => {
+        openCheckout({
+          store: 'Amazon Pay',
+          item: 'Amazon Pay ₹2,000 E-Gift Voucher',
+          amount: 2000,
+          cbRate: 2.5
+        });
+      });
+
+      // --- AI Chat ---
+      const chatLog = document.getElementById('chatLog');
+      const chatInput = document.getElementById('chatInputBox');
+      const sendBtn = document.getElementById('sendChatBtn');
+      const chatChips = document.getElementById('chatChips');
+
+      const defaultPrompts = [
+        "What's due this week?",
+        "How does Pay in 4 work?",
+        "What is my purchasing power?",
+        "How do I start a Dubai goal?",
+        "How does the virtual card work?"
+      ];
+
+      defaultPrompts.forEach(p => {
+        const chip = document.createElement('button');
+        chip.className = 'prompt-chip';
+        chip.innerText = p;
+        chip.addEventListener('click', () => sendChat(p));
+        chatChips.appendChild(chip);
+      });
+
+      function renderChat() {
+        chatLog.innerHTML = '';
+        appState.chatMessages.forEach(m => {
+          const div = document.createElement('div');
+          div.className = `chat-msg ${m.role}`;
+          div.innerText = m.text;
+          chatLog.appendChild(div);
+        });
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function sendChat(txt) {
+        if (!txt || !txt.trim()) return;
+        appState.chatMessages.push({ role: 'user', text: txt.trim() });
+        renderChat();
+        chatInput.value = '';
+
+        setTimeout(() => {
+          const reply = computeAiAnswer(txt.toLowerCase());
+          appState.chatMessages.push({ role: 'bot', text: reply });
+          renderChat();
+        }, 400);
+      }
+
+      function computeAiAnswer(q) {
+        if (q.includes('due') || q.includes('upcoming') || q.includes('next')) {
+          return "You have an upcoming installment of ₹2,874 for 'Nike Air Zoom Pegasus 41 Shoes' due today! You can tap 'Pay Early' in the Payments tab to settle early and earn bonus rewards.";
+        }
+        if (q.includes('pay in 4') || q.includes('split') || q.includes('installments')) {
+          return "Pay in 4 splits any cart into 4 equal bi-weekly payments with 0% interest and 0 fees! 💸\n\n• 25% charged today at checkout\n• Remaining 3 payments charged every 14 days\n• Available for orders up to ₹25,000";
+        }
+        if (q.includes('power') || q.includes('limit') || q.includes('balance') || q.includes('spend')) {
+          return `Your current available purchasing power is ${formatINR(appState.user.purchasingPower)}. You also have ${formatINR(appState.user.cashback)} in cashback rewards ready to spend!`;
+        }
+        if (q.includes('dubai') || q.includes('goal') || q.includes('saving')) {
+          return `Your 'Trip to Dubai 🇦🇪' goal has ${formatINR(65000)} saved out of ₹1,50,000 (43% complete). You can also link an eSIM travel data plan directly from the 'More' tab!`;
+        }
+        if (q.includes('card') || q.includes('virtual') || q.includes('cvv')) {
+          return `Your PayLater Virtual Card (${appState.user.cardNumber}) is ready in your Wallet. Tap 'Reveal Details' and enter PIN 1234 to copy your card number for shopping anywhere online!`;
+        }
+        return "I can help you check upcoming dues, explain payment plans (Pay in 4, Pay in 30, Monthly EMI), manage your virtual card, or track your savings goals. What would you like to know?";
+      }
+
+      sendBtn.addEventListener('click', () => sendChat(chatInput.value));
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendChat(chatInput.value);
+      });
+      document.getElementById('clearChatBtn').addEventListener('click', () => {
+        appState.chatMessages = [{ role: 'bot', text: "Chat history cleared. How can I help you today?" }];
+        renderChat();
+      });
+
+      // --- Modals Engine ---
+      const backdrop = document.getElementById('modalBackdrop');
+      const dialogs = document.querySelectorAll('.modal-dialog');
+
+      function hideModals() {
+        backdrop.classList.add('hidden');
+        dialogs.forEach(d => d.classList.add('hidden'));
+      }
+
+      backdrop.querySelectorAll('.modal-close-x').forEach(btn => {
+        btn.addEventListener('click', hideModals);
+      });
+
+      // PIN Dialog
+      let pinSuccessHandler = null;
+      const pinDialog = document.getElementById('pinDialog');
+      const pinBoxes = pinDialog.querySelectorAll('.pin-box');
+      const pinError = document.getElementById('pinErrorAlert');
+      const pinSubmit = document.getElementById('pinSubmitBtn');
+
+      function openPinDialog(onSuccess) {
+        pinSuccessHandler = onSuccess;
+        pinBoxes.forEach(b => b.value = '');
+        pinError.style.display = 'none';
+        backdrop.classList.remove('hidden');
+        dialogs.forEach(d => d.classList.add('hidden'));
+        pinDialog.classList.remove('hidden');
+        if (pinBoxes[0]) pinBoxes[0].focus();
+      }
+
+      pinBoxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          if (e.target.value.length === 1 && idx < pinBoxes.length - 1) {
+            pinBoxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+            pinBoxes[idx - 1].focus();
+          }
+        });
+      });
+
+      pinSubmit.addEventListener('click', () => {
+        const val = Array.from(pinBoxes).map(b => b.value).join('');
+        if (val === appState.user.pin) {
+          hideModals();
+          if (pinSuccessHandler) pinSuccessHandler();
+        } else {
+          pinError.style.display = 'block';
+        }
+      });
+
+      // Checkout Dialog
+      const checkoutDialog = document.getElementById('checkoutDialog');
+      const checkoutContent = document.getElementById('checkoutDialogContent');
+
+      function openCheckout({ store, item, amount, cbRate }) {
+        const pay4Amt = amount / 4;
+        const emi6Amt = Math.round((amount * 1.07) / 6);
+
+        checkoutContent.innerHTML = `
+          <div style="padding:12px; background:var(--bg-main); border-radius:10px; margin-bottom:14px;">
+            <div style="font-size:12px; color:var(--text-muted);">${store}</div>
+            <div style="font-weight:700; font-size:15px; margin:2px 0;">${item}</div>
+            <div style="font-weight:800; font-size:22px; color:var(--primary);">${formatINR(amount)}</div>
+          </div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:8px;">CHOOSE REPAYMENT OPTION:</label>
+          
+          <div class="plan-card-selector selected" data-plan="pay_in_4">
+            <div class="plan-card-header">
+              <span>Pay in 4</span>
+              <span style="color:var(--accent-mint); font-size:12px;">0% Interest</span>
+            </div>
+            <div class="plan-card-details">4 bi-weekly payments of ${formatINR(pay4Amt)}</div>
+          </div>
+
+          <div class="plan-card-selector" data-plan="pay_in_30">
+            <div class="plan-card-header">
+              <span>Pay in 30 Days</span>
+              <span style="color:var(--accent-mint); font-size:12px;">0% Interest</span>
+            </div>
+            <div class="plan-card-details">Pay ${formatINR(amount)} in 30 days. Pay ₹0 today.</div>
+          </div>
+
+          <div class="plan-card-selector" data-plan="monthly">
+            <div class="plan-card-header">
+              <span>6 Months EMI</span>
+              <span style="font-size:12px;">14% APR</span>
+            </div>
+            <div class="plan-card-details">6 installments of ${formatINR(emi6Amt)}/month</div>
+          </div>
+
+          <div class="plan-card-selector" data-plan="pay_in_full">
+            <div class="plan-card-header">
+              <span>Pay Now (100%)</span>
+              <span style="font-size:12px;">0%</span>
+            </div>
+            <div class="plan-card-details">Pay ${formatINR(amount)} upfront with virtual card</div>
+          </div>
+
+          <button id="checkoutConfirmBtn" class="btn-full-primary">Confirm & Pay ${formatINR(pay4Amt)} Today</button>
+        `;
+
+        let selected = 'pay_in_4';
+        const selectors = checkoutContent.querySelectorAll('.plan-card-selector');
+        const confirmBtn = checkoutContent.querySelector('#checkoutConfirmBtn');
+
+        selectors.forEach(sel => {
+          sel.addEventListener('click', () => {
+            selectors.forEach(s => s.classList.remove('selected'));
+            sel.classList.add('selected');
+            selected = sel.dataset.plan;
+            if (selected === 'pay_in_4') {
+              confirmBtn.innerText = `Confirm & Pay ${formatINR(pay4Amt)} Today`;
+            } else if (selected === 'pay_in_30') {
+              confirmBtn.innerText = `Confirm Order (Pay ₹0 Today)`;
+            } else if (selected === 'monthly') {
+              confirmBtn.innerText = `Confirm EMI (${formatINR(emi6Amt)}/mo)`;
+            } else {
+              confirmBtn.innerText = `Pay ${formatINR(amount)} in Full`;
+            }
+          });
+        });
+
+        confirmBtn.addEventListener('click', () => {
+          openPinDialog(() => {
+            const newPur = {
+              id: 'p_' + Date.now(),
+              store: store,
+              item: item,
+              amount: amount,
+              status: selected === 'pay_in_full' ? 'paid' : 'active',
+              installments: selected === 'pay_in_4' ? [
+                { date: 'Today', amount: pay4Amt, status: 'paid' },
+                { date: 'In 14 Days', amount: pay4Amt, status: 'upcoming' },
+                { date: 'In 28 Days', amount: pay4Amt, status: 'upcoming' },
+                { date: 'In 42 Days', amount: pay4Amt, status: 'upcoming' },
+              ] : [
+                { date: 'In 30 Days', amount: amount, status: 'upcoming' }
+              ]
+            };
+
+            appState.purchases.unshift(newPur);
+            appState.user.purchasingPower -= (amount - (selected === 'pay_in_4' ? pay4Amt : 0));
+            const cbEarned = Math.round(amount * (cbRate / 100));
+            appState.user.cashback += cbEarned;
+
+            renderLimit();
+            renderPurchases();
+            document.getElementById('cashbackAmount').innerText = formatINR(appState.user.cashback);
+            alert(`🎉 Order placed successfully at ${store} with ${selected.toUpperCase()}! You earned ${formatINR(cbEarned)} cashback.`);
+          });
+        });
+
+        backdrop.classList.remove('hidden');
+        dialogs.forEach(d => d.classList.add('hidden'));
+        checkoutDialog.classList.remove('hidden');
+      }
+
+      document.getElementById('quickCheckoutHeaderBtn').addEventListener('click', () => {
+        openCheckout({
+          store: 'Amazon India',
+          item: 'Apple iPhone 16 Pro (128GB)',
+          amount: 119900,
+          cbRate: 4.5
+        });
+      });
+
+      // Goal Dialog
+      const goalDialog = document.getElementById('goalDialog');
+      const openGoalBtn = document.getElementById('openGoalModalBtn');
+      const customGoalName = document.getElementById('customGoalName');
+      const customGoalTarget = document.getElementById('customGoalTarget');
+      const customGoalInitial = document.getElementById('customGoalInitial');
+      const saveGoalBtn = document.getElementById('saveGoalBtn');
+
+      openGoalBtn.addEventListener('click', () => {
+        backdrop.classList.remove('hidden');
+        dialogs.forEach(d => d.classList.add('hidden'));
+        goalDialog.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.preset-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          customGoalName.value = p.dataset.name;
+          customGoalTarget.value = p.dataset.target;
+        });
+      });
+
+      saveGoalBtn.addEventListener('click', () => {
+        const name = customGoalName.value || 'My Savings Goal';
+        const target = Number(customGoalTarget.value) || 100000;
+        const initial = Number(customGoalInitial.value) || 0;
+
+        appState.goals.unshift({
+          id: 'g_' + Date.now(),
+          name: name,
+          target: target,
+          saved: initial,
+          icon: '🎯'
+        });
+
+        renderGoals();
+        hideModals();
+        alert(`Goal '${name}' created successfully!`);
+      });
+
+      // Info Dialog Helper
+      const infoDialog = document.getElementById('infoDialog');
+      const infoTitle = document.getElementById('infoDialogTitle');
+      const infoBody = document.getElementById('infoDialogBody');
+
+      function showInfo(title, html) {
+        infoTitle.innerText = title;
+        infoBody.innerHTML = html;
+        backdrop.classList.remove('hidden');
+        dialogs.forEach(d => d.classList.add('hidden'));
+        infoDialog.classList.remove('hidden');
+      }
+
+      document.getElementById('moreTravelBtn').addEventListener('click', () => {
+        showInfo('International Travel eSIM Plans', `
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Instant QR eSIM activation linkable to your travel savings goals:</div>
+          <div style="border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:8px;">
+            <div style="font-weight:700;">🇦🇪 Dubai (UAE) 15GB 5G</div>
+            <div style="font-size:12px; color:var(--text-muted);">10 Days • Unlimited Incoming Calls</div>
+            <div style="font-weight:800; color:var(--primary); margin-top:4px;">₹1,850</div>
+          </div>
+          <div style="border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:8px;">
+            <div style="font-weight:700;">🇨🇭 Switzerland 20GB Alpine 5G</div>
+            <div style="font-size:12px; color:var(--text-muted);">14 Days • Zurich, Geneva, Alps</div>
+            <div style="font-weight:800; color:var(--primary); margin-top:4px;">₹2,890</div>
+          </div>
+          <div style="border:1px solid var(--border-color); border-radius:10px; padding:12px;">
+            <div style="font-weight:700;">🇹🇭 Thailand Unlimited 5G</div>
+            <div style="font-size:12px; color:var(--text-muted);">8 Days • Bangkok, Phuket & Krabi</div>
+            <div style="font-weight:800; color:var(--primary); margin-top:4px;">₹1,150</div>
+          </div>
+        `);
+      });
+
+      document.getElementById('moreMobileBtn').addEventListener('click', () => {
+        showInfo('Mobile Recharge with PayLater', `
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Recharge today and split over 4 installments:</div>
+          <div style="border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:8px;">
+            <div style="font-weight:700;">Jio True 5G - Hero 84 Days</div>
+            <div style="font-size:12px; color:var(--text-muted);">2.0 GB/Day + Unlimited 5G + JioCinema</div>
+            <div style="font-weight:800; color:var(--primary); margin-top:4px;">₹859</div>
+          </div>
+          <div style="border:1px solid var(--border-color); border-radius:10px; padding:12px;">
+            <div style="font-weight:700;">Airtel 5G Plus - Entertainment 84 Days</div>
+            <div style="font-size:12px; color:var(--text-muted);">2.0 GB/Day + Truly Unlimited 5G + Hotstar</div>
+            <div style="font-weight:800; color:var(--primary); margin-top:4px;">₹979</div>
+          </div>
+        `);
+      });
+
+      document.getElementById('moreInsightsBtn').addEventListener('click', () => {
+        showInfo('Insights & Spending Analytics', `
+          <div style="margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px;">SPENDING BY CATEGORY</div>
+            <div style="display:flex; height:20px; border-radius:6px; overflow:hidden;">
+              <div style="width:60%; background:#6C2BD9;" title="Electronics 60%"></div>
+              <div style="width:25%; background:#06B6D4;" title="Fashion 25%"></div>
+              <div style="width:15%; background:#10B981;" title="Food 15%"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:6px;">
+              <span>🟣 Tech (60%)</span>
+              <span>🔵 Style (25%)</span>
+              <span>🟢 Food (15%)</span>
+            </div>
+          </div>
+          <div style="padding:10px; background:var(--bg-main); border-radius:10px; font-size:13px;">
+            <div><strong>Repayment Trust Score:</strong> 98/100 (Tier 1)</div>
+            <div style="margin-top:4px;"><strong>Total Rewards Earned:</strong> ₹3,840</div>
+            <div style="margin-top:4px;"><strong>On-time Repayment Rate:</strong> 100%</div>
+          </div>
+        `);
+      });
+
+      document.getElementById('moreFaqBtn').addEventListener('click', () => {
+        showInfo('Help Center & FAQs', `
+          <div style="font-size:13px; line-height:1.5;">
+            <h4 style="color:var(--primary); margin-bottom:4px;">What is Pay in 4?</h4>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Pay in 4 splits your purchase into 4 equal bi-weekly payments with 0% interest and zero fees.</p>
+            <h4 style="color:var(--primary); margin-bottom:4px;">How does Purchasing Power work?</h4>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Your purchasing power is your estimated available spend limit, starting at ₹75,000 for verified users.</p>
+            <h4 style="color:var(--primary); margin-bottom:4px;">How do Savings Goals work?</h4>
+            <p style="color:var(--text-muted);">Set dream trip or vehicle targets, track progress milestones, and link travel eSIMs directly!</p>
+          </div>
+        `);
+      });
+
+      document.getElementById('notifBellBtn').addEventListener('click', () => {
+        alert('🔔 Notifications:\n• Installment of ₹2,874 due today for Nike Pegasus 41\n• ₹574 cashback credited to your wallet from Flipkart');
+      });
+
+      document.getElementById('scanQrActionBtn').addEventListener('click', () => {
+        alert('📷 Camera QR Scanner active: Point at any merchant or store UPI QR code to pay with PayLater.');
+      });
+
+      document.getElementById('cashbackBtn').addEventListener('click', () => {
+        alert(`🎁 Your Cashback Balance: ${formatINR(appState.user.cashback)}\n\nCashback is automatically used to discount your next Pay in 4 or Pay in 30 installment!`);
+      });
+
+      // --- Initial Load ---
+      renderLimit();
+      updateCardUI();
+      renderStores();
+      renderGoals();
+      renderPurchases();
+      renderWallet();
+      renderChat();
+    });
+  </script>
+</body>
+</html>
