@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" style="background:#FFFFFF;">
+  <defs>
+    <linearGradient id="walCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+
+  <g id="Frame_03_Screen_Wallet">
+    <!-- Status Bar -->
+    <g id="StatusBar" transform="translate(20, 14)">
+      <text font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="310" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+
+    <!-- Header -->
+    <g id="WalletHeader" transform="translate(18, 50)">
+      <text font-family="-apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">Digital Wallet</text>
+      <circle cx="340" cy="14" r="16" fill="#F1F5F9"/>
+      <text x="333" y="19" font-size="14">📷</text>
+    </g>
+
+    <!-- Virtual Card in Wallet -->
+    <g id="WalletVirtualCard" transform="translate(18, 96)">
+      <rect width="354" height="170" rx="18" fill="url(#walCardGrad)"/>
+      <rect x="20" y="20" width="26" height="18" rx="4" fill="#FCD34D"/>
+      <text x="54" y="34" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PayLater Card</text>
+      <rect x="278" y="18" width="56" height="20" rx="10" fill="rgba(255,255,255,0.2)"/>
+      <text x="288" y="32" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">ACTIVE</text>
+      <text x="20" y="96" font-family="monospace" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="2">4352 •••• •••• 8892</text>
+      <text x="20" y="130" font-family="-apple-system, sans-serif" font-size="7" font-weight="700" fill="rgba(255,255,255,0.6)" letter-spacing="1">EXPIRES</text>
+      <text x="20" y="146" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">09/29</text>
+      <rect x="240" y="126" width="94" height="28" rx="7" fill="rgba(255,255,255,0.22)"/>
+      <text x="252" y="144" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Manage Card</text>
+    </g>
+
+    <!-- Loyalty Cards Header -->
+    <g id="LoyaltySection" transform="translate(18, 290)">
+      <text font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Loyalty Cards</text>
+      <text x="280" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#6C2BD9">+ Add Card</text>
+      
+      <!-- Loyalty Card 1: Starbucks -->
+      <g transform="translate(0, 14)">
+        <rect width="354" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="14" y="14" width="46" height="46" rx="10" fill="#D1FAE5"/>
+        <text x="28" y="42" font-size="20">☕</text>
+        <text x="70" y="32" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Starbucks Rewards</text>
+        <text x="70" y="50" font-family="monospace" font-size="11" fill="#64748B">6014 •••• •••• 0921</text>
+        <text x="320" y="42" font-size="14" fill="#64748B">›</text>
+      </g>
+
+      <!-- Loyalty Card 2: Shoppers Stop -->
+      <g transform="translate(0, 96)">
+        <rect width="354" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="14" y="14" width="46" height="46" rx="10" fill="#EDE9FE"/>
+        <text x="28" y="42" font-size="20">🛍️</text>
+        <text x="70" y="32" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Shoppers Stop Citizen</text>
+        <text x="70" y="50" font-family="monospace" font-size="11" fill="#64748B">7721 •••• •••• 8109</text>
+        <text x="320" y="42" font-size="14" fill="#64748B">›</text>
+      </g>
+    </g>
+
+    <!-- Stored Gift Cards -->
+    <g id="GiftCardsSection" transform="translate(18, 480)">
+      <text font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Stored Gift Cards</text>
+      <text x="270" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#6C2BD9">Buy Voucher</text>
+      
+      <!-- Gift Card 1: Amazon Pay -->
+      <g transform="translate(0, 14)">
+        <rect width="354" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="14" y="14" width="46" height="46" rx="10" fill="#FEF3C7"/>
+        <text x="28" y="42" font-size="20">🎁</text>
+        <text x="70" y="32" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Amazon Pay E-Gift</text>
+        <text x="70" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#6C2BD9">AMZN-8910-KLPQ</text>
+        <text x="280" y="42" font-family="-apple-system, sans-serif" font-size="16" font-weight="800" fill="#0F172A">₹2,000</text>
+      </g>
+
+      <!-- Gift Card 2: Zomato -->
+      <g transform="translate(0, 96)">
+        <rect width="354" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="14" y="14" width="46" height="46" rx="10" fill="#FEE2E2"/>
+        <text x="28" y="42" font-size="20">🍕</text>
+        <text x="70" y="32" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Zomato Dining Card</text>
+        <text x="70" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#6C2BD9">ZOMATO-EAT-500</text>
+        <text x="296" y="42" font-family="-apple-system, sans-serif" font-size="16" font-weight="800" fill="#0F172A">₹500</text>
+      </g>
+    </g>
+
+    <!-- Bottom Navigation Bar (Wallet Tab Active) -->
+    <g id="BottomNavBar" transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <g transform="translate(36, 16)">
+        <text x="5" y="14" font-size="14">🏠</text>
+        <text x="-2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Home</text>
+      </g>
+      <g transform="translate(116, 16)">
+        <text x="6" y="14" font-size="14">🧾</text>
+        <text x="-4" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Payments</text>
+      </g>
+      <!-- Wallet Active -->
+      <g transform="translate(196, 16)">
+        <circle cx="16" cy="10" r="14" fill="#EDE9FE"/>
+        <text x="9" y="14" font-size="12">💳</text>
+        <text x="2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#6C2BD9">Wallet</text>
+      </g>
+      <g transform="translate(276, 16)">
+        <text x="6" y="14" font-size="14">✨</text>
+        <text x="5" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">AI</text>
+      </g>
+      <g transform="translate(346, 16)">
+        <text x="6" y="14" font-size="14">⚙️</text>
+        <text x="3" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">More</text>
+      </g>
+    </g>
+  </g>
+</svg>

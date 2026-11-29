@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" style="background:#0F172A;">
+  <defs>
+    <linearGradient id="figBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+    <linearGradient id="figCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <style>
+    .header-text { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; font-weight: 800; fill: #FFFFFF; }
+    .sub-text { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; font-size: 14px; fill: #94A3B8; }
+    .label-text { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 700; fill: #CBD5E1; letter-spacing: 1px; }
+  </style>
+
+  <!-- Title & Section Header -->
+  <g id="Header_Section" transform="translate(60, 60)">
+    <text class="header-text" font-size="32" letter-spacing="-0.5">PayLater • Brand Identity & Design System</text>
+    <text class="sub-text" y="30">Importable Figma Artboard: Vector Logo Suite, App Icon Presets, Color Tokens & Typography Scale</text>
+  </g>
+
+  <!-- 1. Master App Icon (512 squircle) scaled to 200x200 -->
+  <g id="Component_Master_App_Icon" transform="translate(60, 140)">
+    <rect width="320" height="340" rx="20" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text class="label-text" x="24" y="38">APP ICON (512x512 PRESET)</text>
+    
+    <!-- 200x200 icon -->
+    <g transform="translate(60, 60)" filter="url(#softShadow)">
+      <rect width="200" height="200" rx="48" fill="url(#figBrandGrad)"/>
+      <rect width="200" height="200" rx="48" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <!-- P Vertical Spine -->
+      <rect x="62" y="52" width="20" height="96" rx="10" fill="#FFFFFF"/>
+      <!-- P Upper Loop -->
+      <path d="M 72 52 C 96 52, 130 58, 130 86 C 130 114, 96 120, 72 120" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+      <!-- Forward Flex Ribbon -->
+      <path d="M 92 86 C 110 86, 140 96, 140 124 C 140 142, 126 150, 106 150" fill="none" stroke="#E9D5FF" stroke-width="14" stroke-linecap="round"/>
+      <!-- Milestone Badges -->
+      <circle cx="134" cy="70" r="5" fill="#38BDF8"/>
+      <circle cx="146" cy="110" r="5" fill="#34D399"/>
+      <circle cx="112" cy="150" r="4.5" fill="#FBBF24"/>
+    </g>
+    <text font-family="sans-serif" font-size="12" font-weight="600" fill="#94A3B8" x="80" y="300">Scale: 512×512 HD Vector</text>
+  </g>
+
+  <!-- 2. Full Horizontal Brand Logos (Light & Dark Variants) -->
+  <g id="Component_Horizontal_Logos" transform="translate(410, 140)">
+    <rect width="730" height="340" rx="20" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text class="label-text" x="24" y="38">WORDMARK & HORIZONTAL LOGO VARIANTS</text>
+
+    <!-- Dark Mode Logo Card -->
+    <g transform="translate(24, 60)">
+      <rect width="330" height="120" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1"/>
+      <g transform="translate(18, 18)">
+        <!-- Icon 84x84 -->
+        <rect width="84" height="84" rx="20" fill="url(#figBrandGrad)"/>
+        <rect x="26" y="22" width="8" height="40" rx="4" fill="#FFFFFF"/>
+        <path d="M 30 22 C 44 22, 58 26, 58 38 C 58 50, 44 54, 30 54" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="58" cy="30" r="2.5" fill="#38BDF8"/>
+        <!-- Text -->
+        <text x="100" y="52" font-family="sans-serif" font-size="40" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Pay</text>
+        <text x="175" y="52" font-family="sans-serif" font-size="40" font-weight="800" fill="#A855F7" letter-spacing="-1">Later</text>
+        <text x="102" y="70" font-family="sans-serif" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="1.8">DARK THEME</text>
+      </g>
+    </g>
+
+    <!-- Light Mode Logo Card -->
+    <g transform="translate(376, 60)">
+      <rect width="330" height="120" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <g transform="translate(18, 18)">
+        <rect width="84" height="84" rx="20" fill="url(#figBrandGrad)"/>
+        <rect x="26" y="22" width="8" height="40" rx="4" fill="#FFFFFF"/>
+        <path d="M 30 22 C 44 22, 58 26, 58 38 C 58 50, 44 54, 30 54" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="58" cy="30" r="2.5" fill="#38BDF8"/>
+        <text x="100" y="52" font-family="sans-serif" font-size="40" font-weight="800" fill="#0F172A" letter-spacing="-1">Pay</text>
+        <text x="175" y="52" font-family="sans-serif" font-size="40" font-weight="800" fill="#7C3AED" letter-spacing="-1">Later</text>
+        <text x="102" y="70" font-family="sans-serif" font-size="9" font-weight="700" fill="#64748B" letter-spacing="1.8">LIGHT THEME</text>
+      </g>
+    </g>
+
+    <!-- Tagline Version -->
+    <g transform="translate(24, 200)">
+      <rect width="682" height="105" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <text x="30" y="42" font-family="sans-serif" font-size="11" font-weight="700" fill="#C084FC" letter-spacing="2">PRIMARY VALUE PROPOSITION</text>
+      <text x="30" y="74" font-family="sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Buy Now, Pay Later • 0% Interest • Grow Savings Smarter</text>
+    </g>
+  </g>
+
+  <!-- 3. Color Tokens & Swatches -->
+  <g id="Component_Color_Tokens" transform="translate(60, 510)">
+    <rect width="1080" height="340" rx="20" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text class="label-text" x="24" y="38">COLOR SYSTEM & TOKENS (FIGMA COLOR STYLES)</text>
+
+    <!-- Swatch 1: Primary Royal Purple -->
+    <g transform="translate(24, 60)">
+      <rect width="160" height="110" rx="12" fill="#6C2BD9"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Primary Brand</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#6C2BD9</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/primary</text>
+    </g>
+
+    <!-- Swatch 2: Electric Violet -->
+    <g transform="translate(200, 60)">
+      <rect width="160" height="110" rx="12" fill="#7C3AED"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Primary Light</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#7C3AED</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/primary-light</text>
+    </g>
+
+    <!-- Swatch 3: Midnight Deep Purple -->
+    <g transform="translate(376, 60)">
+      <rect width="160" height="110" rx="12" fill="#4C1D95"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Primary Dark</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#4C1D95</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/primary-dark</text>
+    </g>
+
+    <!-- Swatch 4: Mint Success -->
+    <g transform="translate(552, 60)">
+      <rect width="160" height="110" rx="12" fill="#10B981"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Cashback / Mint</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#10B981</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/success</text>
+    </g>
+
+    <!-- Swatch 5: Cyan Milestone -->
+    <g transform="translate(728, 60)">
+      <rect width="160" height="110" rx="12" fill="#06B6D4"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Milestone / Cyan</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#06B6D4</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/accent-cyan</text>
+    </g>
+
+    <!-- Swatch 6: Gold Rewards -->
+    <g transform="translate(904, 60)">
+      <rect width="152" height="110" rx="12" fill="#F59E0B"/>
+      <text x="14" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Rewards / Gold</text>
+      <text x="14" y="160" font-family="sans-serif" font-size="11" fill="#94A3B8">#F59E0B</text>
+      <text x="14" y="176" font-family="sans-serif" font-size="10" fill="#64748B">color/warning</text>
+    </g>
+
+    <!-- Neutral row -->
+    <g transform="translate(24, 250)">
+      <text font-family="sans-serif" font-size="11" font-weight="700" fill="#94A3B8">NEUTRAL SURFACES:</text>
+      <rect x="140" y="-12" width="80" height="24" rx="6" fill="#FFFFFF"/><text x="150" y="4" font-family="sans-serif" font-size="10" fill="#0F172A" font-weight="bold">#FFFFFF</text>
+      <rect x="235" y="-12" width="80" height="24" rx="6" fill="#F8FAFC"/><text x="245" y="4" font-family="sans-serif" font-size="10" fill="#0F172A" font-weight="bold">#F8FAFC</text>
+      <rect x="330" y="-12" width="80" height="24" rx="6" fill="#E2E8F0"/><text x="340" y="4" font-family="sans-serif" font-size="10" fill="#0F172A" font-weight="bold">#E2E8F0</text>
+      <rect x="425" y="-12" width="80" height="24" rx="6" fill="#334155"/><text x="435" y="4" font-family="sans-serif" font-size="10" fill="#FFFFFF" font-weight="bold">#334155</text>
+      <rect x="520" y="-12" width="80" height="24" rx="6" fill="#1E293B"/><text x="530" y="4" font-family="sans-serif" font-size="10" fill="#FFFFFF" font-weight="bold">#1E293B</text>
+      <rect x="615" y="-12" width="80" height="24" rx="6" fill="#0F172A"/><text x="625" y="4" font-family="sans-serif" font-size="10" fill="#FFFFFF" font-weight="bold">#0F172A</text>
+    </g>
+  </g>
+</svg>

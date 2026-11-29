@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2300 960" width="2300" height="960" style="background:#0F172A;">
+  <defs>
+    <!-- Brand Gradients -->
+    <linearGradient id="allBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+    <linearGradient id="allPowerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C2BD9" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="allCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <filter id="artboardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <style>
+    .screen-label { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 15px; font-weight: 800; fill: #E2E8F0; letter-spacing: 0.5px; }
+    .screen-sub { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 11px; fill: #94A3B8; }
+  </style>
+
+  <!-- Title at Top Canvas -->
+  <g id="Master_Header" transform="translate(60, 36)">
+    <text font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">PayLater • Figma Mobile UI Kit (390×844 Artboards)</text>
+    <text font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8" y="24">All screens, vectors, components, and text are 100% editable inside Figma. Drag &amp; drop onto Figma canvas.</text>
+  </g>
+
+  <!-- ARTBOARD 1: HOME SCREEN -->
+  <g id="Artboard_01_Home_Screen" transform="translate(60, 80)" filter="url(#artboardShadow)">
+    <rect width="390" height="844" rx="36" fill="#FFFFFF"/>
+    <!-- Screen Tag -->
+    <text class="screen-label" x="12" y="-12">01 • HOME SCREEN</text>
+    
+    <!-- Status Bar -->
+    <g transform="translate(20, 18)">
+      <text font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="306" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+    <!-- Header -->
+    <g transform="translate(20, 50)">
+      <rect width="32" height="32" rx="9" fill="url(#allBrandGrad)"/>
+      <rect x="10" y="8" width="4" height="16" rx="2" fill="#FFF"/>
+      <path d="M 12 8 C 18 8, 24 10, 24 16 C 24 22, 18 24, 12 24" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="23" cy="13" r="1.5" fill="#38BDF8"/>
+      <text x="42" y="24" font-family="sans-serif" font-size="20" font-weight="800" fill="#0F172A">Pay<tspan fill="#6C2BD9">Later</tspan></text>
+      <circle cx="330" cy="16" r="15" fill="#F1F5F9"/>
+      <text x="324" y="21" font-size="13">🔔</text>
+    </g>
+    <!-- Search -->
+    <g transform="translate(20, 96)">
+      <rect width="350" height="40" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="14" y="25" font-size="13" fill="#94A3B8">🔍</text>
+      <text x="36" y="25" font-family="sans-serif" font-size="12" fill="#64748B">Search stores, products, gift cards...</text>
+    </g>
+    <!-- Purchasing Power Banner -->
+    <g transform="translate(20, 148)">
+      <rect width="350" height="144" rx="18" fill="url(#allPowerGrad)"/>
+      <text x="20" y="30" font-family="sans-serif" font-size="10" font-weight="700" fill="#E9D5FF" letter-spacing="0.8">AVAILABLE PURCHASING POWER</text>
+      <circle cx="320" cy="26" r="11" fill="rgba(255,255,255,0.18)"/>
+      <text x="315" y="30" font-size="10" fill="#FFF">👁️</text>
+      <text x="20" y="74" font-family="sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">₹58,500</text>
+      <rect x="20" y="100" width="136" height="26" rx="7" fill="rgba(255,255,255,0.18)"/>
+      <text x="30" y="117" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">🎁 Cashback: ₹1,240</text>
+      <text x="230" y="117" font-family="sans-serif" font-size="11" font-weight="600" fill="#DDD6FE">0% on Pay in 4</text>
+    </g>
+    <!-- Virtual Card -->
+    <g transform="translate(20, 304)">
+      <rect width="350" height="160" rx="18" fill="url(#allCardGrad)"/>
+      <rect x="18" y="18" width="24" height="18" rx="4" fill="#FCD34D"/>
+      <text x="50" y="32" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PayLater Virtual</text>
+      <rect x="276" y="18" width="56" height="20" rx="10" fill="rgba(255,255,255,0.2)"/>
+      <text x="286" y="32" font-family="sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">ACTIVE</text>
+      <text x="18" y="90" font-family="monospace" font-size="17" font-weight="700" fill="#FFFFFF" letter-spacing="2">4352 •••• •••• 8892</text>
+      <text x="18" y="122" font-family="sans-serif" font-size="7" font-weight="700" fill="rgba(255,255,255,0.6)" letter-spacing="1">EXPIRES</text>
+      <text x="18" y="136" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">09/29</text>
+      <rect x="248" y="118" width="84" height="26" rx="7" fill="rgba(255,255,255,0.22)"/>
+      <text x="260" y="135" font-family="sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Reveal PIN</text>
+    </g>
+    <!-- Stores Section -->
+    <g transform="translate(20, 480)">
+      <text font-family="sans-serif" font-size="15" font-weight="700" fill="#0F172A">Stores for you</text>
+      <!-- Store boxes -->
+      <g transform="translate(0, 14)">
+        <rect width="108" height="96" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="10" y="10" width="26" height="26" rx="6" fill="#EDE9FE"/><text x="16" y="28" font-size="12">📦</text>
+        <text x="10" y="60" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">Amazon</text>
+        <text x="10" y="74" font-family="sans-serif" font-size="8" fill="#64748B">Electronics</text>
+      </g>
+      <g transform="translate(120, 14)">
+        <rect width="108" height="96" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="10" y="10" width="26" height="26" rx="6" fill="#EDE9FE"/><text x="16" y="28" font-size="12">🛍️</text>
+        <text x="10" y="60" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">Flipkart</text>
+        <text x="10" y="74" font-family="sans-serif" font-size="8" fill="#64748B">Fashion</text>
+      </g>
+      <g transform="translate(240, 14)">
+        <rect width="108" height="96" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="10" y="10" width="26" height="26" rx="6" fill="#EDE9FE"/><text x="16" y="28" font-size="12">🍕</text>
+        <text x="10" y="60" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">Zomato</text>
+        <text x="10" y="74" font-family="sans-serif" font-size="8" fill="#64748B">Dining</text>
+      </g>
+    </g>
+    <!-- Goal Section -->
+    <g transform="translate(20, 610)">
+      <text font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">Savings Goals</text>
+      <g transform="translate(0, 12)">
+        <rect width="350" height="74" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="14" y="34" font-size="20">✈️</text>
+        <text x="46" y="26" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Trip to Dubai 🇦🇪</text>
+        <text x="46" y="42" font-family="sans-serif" font-size="11" fill="#64748B">₹65k of ₹1.5L</text>
+        <text x="306" y="32" font-family="sans-serif" font-size="14" font-weight="800" fill="#6C2BD9">43%</text>
+        <rect x="14" y="52" width="322" height="6" rx="3" fill="#E2E8F0"/>
+        <rect x="14" y="52" width="138" height="6" rx="3" fill="#6C2BD9"/>
+      </g>
+    </g>
+    <!-- Bottom Nav -->
+    <g transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="48" cy="24" r="14" fill="#EDE9FE"/>
+      <text x="43" y="28" font-size="12">🏠</text>
+      <text x="120" y="28" font-size="14">🧾</text>
+      <text x="195" y="28" font-size="14">💳</text>
+      <text x="270" y="28" font-size="14">✨</text>
+      <text x="340" y="28" font-size="14">⚙️</text>
+    </g>
+  </g>
+
+  <!-- ARTBOARD 2: PAYMENTS SCREEN -->
+  <g id="Artboard_02_Payments_Screen" transform="translate(510, 80)" filter="url(#artboardShadow)">
+    <rect width="390" height="844" rx="36" fill="#FFFFFF"/>
+    <text class="screen-label" x="12" y="-12">02 • PAYMENTS &amp; INSTALLMENTS</text>
+    
+    <g transform="translate(20, 18)">
+      <text font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="306" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+    <g transform="translate(20, 50)">
+      <text font-family="sans-serif" font-size="20" font-weight="800" fill="#0F172A">Payments &amp; Purchases</text>
+      <rect x="290" y="-6" width="60" height="28" rx="8" fill="#EDE9FE"/>
+      <text x="304" y="12" font-family="sans-serif" font-size="11" font-weight="700" fill="#6C2BD9">Resell</text>
+    </g>
+    <!-- Chips -->
+    <g transform="translate(20, 96)">
+      <rect width="44" height="26" rx="13" fill="#6C2BD9"/><text x="14" y="17" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF">All</text>
+      <rect x="52" width="60" height="26" rx="13" fill="#F1F5F9"/><text x="64" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#64748B">Active</text>
+      <rect x="120" width="76" height="26" rx="13" fill="#F1F5F9"/><text x="130" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#64748B">Upcoming</text>
+      <rect x="204" width="70" height="26" rx="13" fill="#F1F5F9"/><text x="214" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#64748B">Overdue</text>
+      <rect x="282" width="54" height="26" rx="13" fill="#F1F5F9"/><text x="294" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#64748B">Paid</text>
+    </g>
+    <!-- Purchase Card 1 -->
+    <g transform="translate(20, 140)">
+      <rect width="350" height="210" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="sans-serif" font-size="11" font-weight="700" fill="#64748B">Amazon India</text>
+      <rect x="282" y="12" width="52" height="18" rx="5" fill="#DBEAFE"/><text x="292" y="24" font-family="sans-serif" font-size="8" font-weight="800" fill="#1E40AF">ACTIVE</text>
+      <text x="16" y="50" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">Sony WH-1000XM5 Wireless</text>
+      <text x="16" y="78" font-family="sans-serif" font-size="17" font-weight="800" fill="#0F172A">₹28,990</text>
+      <text x="215" y="78" font-family="sans-serif" font-size="11" font-weight="700" fill="#6C2BD9">Rem: ₹14,495</text>
+      <line x1="16" y1="92" x2="334" y2="92" stroke="#E2E8F0"/>
+      <!-- Inst 1 -->
+      <g transform="translate(16, 110)">
+        <text font-size="11">🟢</text><text x="18" y="0" font-family="sans-serif" font-size="11" fill="#94A3B8" text-decoration="line-through">10 Nov 2026</text>
+        <text x="130" y="0" font-family="sans-serif" font-size="11" fill="#94A3B8">₹7,247.50</text><text x="270" y="0" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10B981">PAID</text>
+      </g>
+      <!-- Inst 2 -->
+      <g transform="translate(16, 136)">
+        <text font-size="11">🟢</text><text x="18" y="0" font-family="sans-serif" font-size="11" fill="#94A3B8" text-decoration="line-through">24 Nov 2026</text>
+        <text x="130" y="0" font-family="sans-serif" font-size="11" fill="#94A3B8">₹7,247.50</text><text x="270" y="0" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10B981">PAID</text>
+      </g>
+      <!-- Inst 3 -->
+      <g transform="translate(16, 164)">
+        <text font-size="11">⚪</text><text x="18" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#0F172A">08 Dec 2026</text>
+        <text x="130" y="0" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">₹7,247.50</text>
+        <rect x="250" y="-12" width="70" height="22" rx="6" fill="#6C2BD9"/>
+        <text x="260" y="2" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF">Pay Early</text>
+      </g>
+    </g>
+    <!-- Purchase Card 2 -->
+    <g transform="translate(20, 368)">
+      <rect width="350" height="150" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="sans-serif" font-size="11" font-weight="700" fill="#64748B">Flipkart</text>
+      <text x="16" y="50" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">Nike Air Zoom Pegasus 41</text>
+      <text x="16" y="78" font-family="sans-serif" font-size="17" font-weight="800" fill="#0F172A">₹11,495</text>
+      <line x1="16" y1="92" x2="334" y2="92" stroke="#E2E8F0"/>
+      <g transform="translate(16, 114)">
+        <text font-size="11">⚪</text><text x="18" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#EF4444">Due Today</text>
+        <text x="130" y="0" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">₹2,873.75</text>
+        <rect x="250" y="-12" width="70" height="22" rx="6" fill="#6C2BD9"/>
+        <text x="262" y="2" font-family="sans-serif" font-size="9" font-weight="bold" fill="#FFF">Pay Now</text>
+      </g>
+    </g>
+    <!-- Bottom Nav -->
+    <g transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="43" y="28" font-size="14">🏠</text>
+      <circle cx="125" cy="24" r="14" fill="#EDE9FE"/><text x="120" y="28" font-size="12">🧾</text>
+      <text x="195" y="28" font-size="14">💳</text>
+      <text x="270" y="28" font-size="14">✨</text>
+      <text x="340" y="28" font-size="14">⚙️</text>
+    </g>
+  </g>
+
+  <!-- ARTBOARD 3: DIGITAL WALLET -->
+  <g id="Artboard_03_Wallet_Screen" transform="translate(960, 80)" filter="url(#artboardShadow)">
+    <rect width="390" height="844" rx="36" fill="#FFFFFF"/>
+    <text class="screen-label" x="12" y="-12">03 • DIGITAL WALLET</text>
+    
+    <g transform="translate(20, 18)">
+      <text font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="306" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+    <g transform="translate(20, 50)">
+      <text font-family="sans-serif" font-size="20" font-weight="800" fill="#0F172A">Digital Wallet</text>
+      <circle cx="330" cy="14" r="15" fill="#F1F5F9"/><text x="323" y="19" font-size="13">📷</text>
+    </g>
+    <!-- Virtual Card -->
+    <g transform="translate(20, 96)">
+      <rect width="350" height="160" rx="18" fill="url(#allCardGrad)"/>
+      <text x="20" y="32" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PayLater Virtual</text>
+      <text x="20" y="86" font-family="monospace" font-size="17" font-weight="700" fill="#FFFFFF" letter-spacing="2">4352 •••• •••• 8892</text>
+      <text x="20" y="128" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">09/29 • CVV 742</text>
+      <rect x="236" y="114" width="94" height="28" rx="7" fill="rgba(255,255,255,0.22)"/>
+      <text x="248" y="132" font-family="sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Manage Card</text>
+    </g>
+    <!-- Loyalty Cards -->
+    <g transform="translate(20, 280)">
+      <text font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">Loyalty Cards</text>
+      <g transform="translate(0, 12)">
+        <rect width="350" height="66" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="12" y="12" width="42" height="42" rx="10" fill="#D1FAE5"/><text x="24" y="38" font-size="18">☕</text>
+        <text x="64" y="28" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Starbucks Rewards</text>
+        <text x="64" y="44" font-family="monospace" font-size="10" fill="#64748B">6014 •••• •••• 0921</text>
+      </g>
+      <g transform="translate(0, 86)">
+        <rect width="350" height="66" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="12" y="12" width="42" height="42" rx="10" fill="#EDE9FE"/><text x="24" y="38" font-size="18">🛍️</text>
+        <text x="64" y="28" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Shoppers Stop Citizen</text>
+        <text x="64" y="44" font-family="monospace" font-size="10" fill="#64748B">7721 •••• •••• 8109</text>
+      </g>
+    </g>
+    <!-- Gift Cards -->
+    <g transform="translate(20, 460)">
+      <text font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">Stored Gift Cards</text>
+      <g transform="translate(0, 12)">
+        <rect width="350" height="66" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+        <rect x="12" y="12" width="42" height="42" rx="10" fill="#FEF3C7"/><text x="24" y="38" font-size="18">🎁</text>
+        <text x="64" y="28" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Amazon Pay E-Gift</text>
+        <text x="64" y="44" font-family="monospace" font-size="10" font-weight="bold" fill="#6C2BD9">AMZN-8910-KLPQ</text>
+        <text x="280" y="38" font-family="sans-serif" font-size="15" font-weight="800" fill="#0F172A">₹2,000</text>
+      </g>
+    </g>
+    <!-- Bottom Nav -->
+    <g transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="43" y="28" font-size="14">🏠</text>
+      <text x="120" y="28" font-size="14">🧾</text>
+      <circle cx="202" cy="24" r="14" fill="#EDE9FE"/><text x="195" y="28" font-size="12">💳</text>
+      <text x="270" y="28" font-size="14">✨</text>
+      <text x="340" y="28" font-size="14">⚙️</text>
+    </g>
+  </g>
+
+  <!-- ARTBOARD 4: CHECKOUT MODAL SHEET -->
+  <g id="Artboard_04_Checkout_Sheet" transform="translate(1410, 80)" filter="url(#artboardShadow)">
+    <rect width="390" height="844" rx="36" fill="#0F172A"/>
+    <text class="screen-label" x="12" y="-12">04 • CHECKOUT REPAYMENT SHEET</text>
+    
+    <!-- Sheet Frame -->
+    <g transform="translate(0, 160)">
+      <rect width="390" height="684" rx="28" fill="#FFFFFF"/>
+      <rect x="175" y="10" width="40" height="4" rx="2" fill="#CBD5E1"/>
+      <text x="20" y="44" font-family="sans-serif" font-size="18" font-weight="800" fill="#0F172A">Select Payment Plan</text>
+      <!-- Summary Box -->
+      <g transform="translate(20, 60)">
+        <rect width="350" height="66" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="14" y="24" font-family="sans-serif" font-size="11" fill="#64748B">Amazon India</text>
+        <text x="14" y="44" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sony WH-1000XM5</text>
+        <text x="254" y="44" font-family="sans-serif" font-size="17" font-weight="800" fill="#6C2BD9">₹28,990</text>
+      </g>
+      <!-- Option 1: Pay in 4 Selected -->
+      <g transform="translate(20, 140)">
+        <rect width="350" height="90" rx="12" fill="#F3E8FF" stroke="#6C2BD9" stroke-width="2"/>
+        <text x="16" y="26" font-family="sans-serif" font-size="14" font-weight="800" fill="#0F172A">Pay in 4</text>
+        <rect x="256" y="12" width="76" height="20" rx="5" fill="#D1FAE5"/><text x="264" y="26" font-family="sans-serif" font-size="9" font-weight="800" fill="#065F46">0% INTEREST</text>
+        <text x="16" y="50" font-family="sans-serif" font-size="12" fill="#64748B">4 bi-weekly payments of ₹7,247.50</text>
+        <text x="16" y="74" font-family="sans-serif" font-size="11" font-weight="700" fill="#6C2BD9">Pay ₹7,247.50 today • Next in 14 days</text>
+      </g>
+      <!-- Option 2: Pay in 30 -->
+      <g transform="translate(20, 240)">
+        <rect width="350" height="80" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="16" y="26" font-family="sans-serif" font-size="14" font-weight="800" fill="#0F172A">Pay in 30 Days</text>
+        <rect x="256" y="12" width="76" height="20" rx="5" fill="#D1FAE5"/><text x="264" y="26" font-family="sans-serif" font-size="9" font-weight="800" fill="#065F46">0% INTEREST</text>
+        <text x="16" y="50" font-family="sans-serif" font-size="12" fill="#64748B">Pay in 30 days. Pay ₹0 today.</text>
+      </g>
+      <!-- Option 3: Monthly EMI -->
+      <g transform="translate(20, 330)">
+        <rect width="350" height="80" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="16" y="26" font-family="sans-serif" font-size="14" font-weight="800" fill="#0F172A">6 Months EMI</text>
+        <rect x="270" y="12" width="62" height="20" rx="5" fill="#EDE9FE"/><text x="278" y="26" font-family="sans-serif" font-size="9" font-weight="800" fill="#6C2BD9">14% APR</text>
+        <text x="16" y="50" font-family="sans-serif" font-size="12" fill="#64748B">6 monthly installments of ₹5,166/mo</text>
+      </g>
+      <!-- CTA Button -->
+      <g transform="translate(20, 430)">
+        <rect width="350" height="52" rx="14" fill="#6C2BD9"/>
+        <text x="75" y="32" font-family="sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Confirm &amp; Pay ₹7,247.50 Today</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ARTBOARD 5: AI ASSISTANT -->
+  <g id="Artboard_05_AI_Screen" transform="translate(1860, 80)" filter="url(#artboardShadow)">
+    <rect width="390" height="844" rx="36" fill="#FFFFFF"/>
+    <text class="screen-label" x="12" y="-12">05 • AI CHAT ASSISTANT</text>
+    
+    <g transform="translate(20, 18)">
+      <text font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="306" y="0" font-family="sans-serif" font-size="11" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+    <g transform="translate(20, 50)">
+      <text font-size="18">✨</text>
+      <text x="28" y="16" font-family="sans-serif" font-size="18" font-weight="800" fill="#0F172A">AI Assistant</text>
+    </g>
+    <!-- Chips -->
+    <g transform="translate(20, 94)">
+      <rect width="118" height="26" rx="13" fill="#F1F5F9"/><text x="12" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#0F172A">What's due soon?</text>
+      <rect x="126" width="124" height="26" rx="13" fill="#F1F5F9"/><text x="136" y="17" font-family="sans-serif" font-size="10" font-weight="600" fill="#0F172A">How does Pay in 4 work?</text>
+    </g>
+    <!-- Chat Bubbles -->
+    <g transform="translate(20, 140)">
+      <rect width="280" height="66" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="12" fill="#0F172A">Hi Sahil! 👋 I'm your PayLater AI assistant.</text>
+      <text x="14" y="44" font-family="sans-serif" font-size="12" fill="#0F172A">Ask about due dates, limits or goals!</text>
+    </g>
+    <g transform="translate(190, 220)">
+      <rect width="180" height="38" rx="14" fill="#6C2BD9"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF">What's due this week?</text>
+    </g>
+    <g transform="translate(20, 274)">
+      <rect width="320" height="110" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">Upcoming Payment Alert ⚠️</text>
+      <text x="14" y="46" font-family="sans-serif" font-size="12" fill="#64748B">₹2,874 due today for Nike Pegasus 41.</text>
+      <rect x="14" y="66" width="96" height="24" rx="6" fill="#6C2BD9"/>
+      <text x="22" y="82" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFF">Pay Early (0 fees)</text>
+    </g>
+    <!-- Input bar -->
+    <g transform="translate(20, 690)">
+      <rect width="350" height="46" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="14" y="28" font-family="sans-serif" font-size="12" fill="#94A3B8">Ask about payments, limits, savings...</text>
+      <circle cx="324" cy="23" r="14" fill="#6C2BD9"/><text x="319" y="27" font-size="10" fill="#FFF">➤</text>
+    </g>
+    <!-- Bottom Nav -->
+    <g transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="43" y="28" font-size="14">🏠</text>
+      <text x="120" y="28" font-size="14">🧾</text>
+      <text x="195" y="28" font-size="14">💳</text>
+      <circle cx="277" cy="24" r="14" fill="#EDE9FE"/><text x="270" y="28" font-size="12">✨</text>
+      <text x="340" y="28" font-size="14">⚙️</text>
+    </g>
+  </g>
+</svg>

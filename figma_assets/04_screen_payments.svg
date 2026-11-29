@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" style="background:#FFFFFF;">
+  <g id="Frame_02_Screen_Payments">
+    <!-- Status Bar -->
+    <g id="StatusBar" transform="translate(20, 14)">
+      <text font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="310" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+
+    <!-- Header -->
+    <g id="PaymentsHeader" transform="translate(18, 50)">
+      <text font-family="-apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">Payments &amp; Purchases</text>
+      <rect x="296" y="-6" width="60" height="28" rx="8" fill="#EDE9FE"/>
+      <text x="310" y="12" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#6C2BD9">Resell</text>
+    </g>
+
+    <!-- Filter Chips -->
+    <g id="FilterChips" transform="translate(18, 96)">
+      <rect width="48" height="28" rx="14" fill="#6C2BD9"/>
+      <text x="16" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">All</text>
+
+      <rect x="56" width="62" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="70" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#64748B">Active</text>
+
+      <rect x="126" width="78" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="138" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#64748B">Upcoming</text>
+
+      <rect x="212" width="72" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="224" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#64748B">Overdue</text>
+
+      <rect x="292" width="56" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="306" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#64748B">Paid</text>
+    </g>
+
+    <!-- Purchase 1: Sony Headphones (Active) -->
+    <g id="PurchaseCard_1" transform="translate(18, 144)">
+      <rect width="354" height="220" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+      <text x="16" y="26" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#64748B">Amazon India</text>
+      <rect x="286" y="14" width="52" height="18" rx="5" fill="#DBEAFE"/>
+      <text x="296" y="26" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#1E40AF">ACTIVE</text>
+      <text x="16" y="52" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Sony WH-1000XM5 Wireless</text>
+      <text x="16" y="80" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#0F172A">₹28,990</text>
+      <text x="220" y="80" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#6C2BD9">Remaining: ₹14,495</text>
+      <line x1="16" y1="96" x2="338" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+      
+      <!-- Installment 1: Paid -->
+      <g transform="translate(16, 114)">
+        <text x="0" y="0" font-size="12">🟢</text>
+        <text x="20" y="0" font-family="-apple-system, sans-serif" font-size="12" fill="#94A3B8" text-decoration="line-through">10 Nov 2026</text>
+        <text x="140" y="0" font-family="-apple-system, sans-serif" font-size="12" fill="#94A3B8" text-decoration="line-through">₹7,247.50</text>
+        <text x="274" y="0" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#10B981">PAID</text>
+      </g>
+      <!-- Installment 2: Paid -->
+      <g transform="translate(16, 142)">
+        <text x="0" y="0" font-size="12">🟢</text>
+        <text x="20" y="0" font-family="-apple-system, sans-serif" font-size="12" fill="#94A3B8" text-decoration="line-through">24 Nov 2026</text>
+        <text x="140" y="0" font-family="-apple-system, sans-serif" font-size="12" fill="#94A3B8" text-decoration="line-through">₹7,247.50</text>
+        <text x="274" y="0" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#10B981">PAID</text>
+      </g>
+      <!-- Installment 3: Due Soon with Pay Early button -->
+      <g transform="translate(16, 172)">
+        <text x="0" y="0" font-size="12">⚪</text>
+        <text x="20" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#0F172A">08 Dec 2026</text>
+        <text x="140" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#0F172A">₹7,247.50</text>
+        <rect x="250" y="-14" width="70" height="24" rx="6" fill="#6C2BD9"/>
+        <text x="258" y="2" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Pay Early</text>
+      </g>
+    </g>
+
+    <!-- Purchase 2: Nike Shoes -->
+    <g id="PurchaseCard_2" transform="translate(18, 380)">
+      <rect width="354" height="180" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+      <text x="16" y="26" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#64748B">Flipkart</text>
+      <rect x="286" y="14" width="52" height="18" rx="5" fill="#DBEAFE"/>
+      <text x="296" y="26" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#1E40AF">ACTIVE</text>
+      <text x="16" y="52" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Nike Air Zoom Pegasus 41</text>
+      <text x="16" y="80" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#0F172A">₹11,495</text>
+      <text x="220" y="80" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#6C2BD9">Remaining: ₹5,748</text>
+      <line x1="16" y1="96" x2="338" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+      <g transform="translate(16, 120)">
+        <text x="0" y="0" font-size="12">⚪</text>
+        <text x="20" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#EF4444">Due Today</text>
+        <text x="140" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#0F172A">₹2,873.75</text>
+        <rect x="250" y="-14" width="70" height="24" rx="6" fill="#6C2BD9"/>
+        <text x="264" y="2" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Pay Now</text>
+      </g>
+    </g>
+
+    <!-- Bottom Navigation Bar (Payments Tab Active) -->
+    <g id="BottomNavBar" transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <!-- Home tab -->
+      <g transform="translate(36, 16)">
+        <text x="5" y="14" font-size="14">🏠</text>
+        <text x="-2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Home</text>
+      </g>
+      <!-- Payments active -->
+      <g transform="translate(116, 16)">
+        <circle cx="15" cy="10" r="14" fill="#EDE9FE"/>
+        <text x="8" y="14" font-size="12">🧾</text>
+        <text x="-4" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#6C2BD9">Payments</text>
+      </g>
+      <!-- Wallet -->
+      <g transform="translate(196, 16)">
+        <text x="6" y="14" font-size="14">💳</text>
+        <text x="2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Wallet</text>
+      </g>
+      <!-- AI -->
+      <g transform="translate(276, 16)">
+        <text x="6" y="14" font-size="14">✨</text>
+        <text x="5" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">AI</text>
+      </g>
+      <!-- More -->
+      <g transform="translate(346, 16)">
+        <text x="6" y="14" font-size="14">⚙️</text>
+        <text x="3" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">More</text>
+      </g>
+    </g>
+  </g>
+</svg>

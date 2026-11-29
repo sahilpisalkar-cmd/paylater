@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" style="background:#FFFFFF;">
+  <g id="Frame_05_Screen_AI_Assistant">
+    <!-- Status Bar -->
+    <g id="StatusBar" transform="translate(20, 14)">
+      <text font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">09:41</text>
+      <text x="310" y="0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#0F172A">5G ● 98%</text>
+    </g>
+
+    <!-- Header -->
+    <g id="AIHeader" transform="translate(18, 50)">
+      <text font-size="20">✨</text>
+      <text x="32" y="18" font-family="-apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">AI Assistant</text>
+      <circle cx="340" cy="14" r="16" fill="#F1F5F9"/>
+      <text x="333" y="20" font-size="14">🗑️</text>
+    </g>
+
+    <!-- Quick Prompt Chips -->
+    <g id="PromptChips" transform="translate(18, 96)">
+      <rect width="124" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="12" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">What's due this week?</text>
+
+      <rect x="132" width="136" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="144" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">How does Pay in 4 work?</text>
+
+      <rect x="276" width="78" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="286" y="18" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Credit Limit?</text>
+    </g>
+
+    <!-- Chat Message 1: Bot -->
+    <g id="Message_Bot_1" transform="translate(18, 148)">
+      <rect width="280" height="74" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="13" fill="#0F172A">Hi Sahil! 👋 I'm your PayLater AI assistant.</text>
+      <text x="16" y="44" font-family="-apple-system, sans-serif" font-size="13" fill="#0F172A">Ask me anything about your payments,</text>
+      <text x="16" y="62" font-family="-apple-system, sans-serif" font-size="13" fill="#0F172A">due dates, or savings goals!</text>
+    </g>
+
+    <!-- Chat Message 2: User -->
+    <g id="Message_User_1" transform="translate(192, 238)">
+      <rect width="180" height="40" rx="16" fill="#6C2BD9"/>
+      <text x="16" y="25" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">What's due this week?</text>
+    </g>
+
+    <!-- Chat Message 3: Bot Response Card -->
+    <g id="Message_Bot_2" transform="translate(18, 294)">
+      <rect width="320" height="120" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Upcoming Payment Alert ⚠️</text>
+      <text x="16" y="46" font-family="-apple-system, sans-serif" font-size="13" fill="#64748B">You have ₹2,874 due today for:</text>
+      <text x="16" y="66" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">'Nike Air Zoom Pegasus 41 Shoes'</text>
+      <rect x="16" y="80" width="104" height="26" rx="6" fill="#6C2BD9"/>
+      <text x="24" y="97" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Pay Early (0 fees)</text>
+    </g>
+
+    <!-- Input Bar -->
+    <g id="ChatInputBar" transform="translate(18, 690)">
+      <rect width="354" height="50" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="16" y="31" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">Ask about payments, limits, savings...</text>
+      <circle cx="328" cy="25" r="16" fill="#6C2BD9"/>
+      <text x="322" y="30" font-size="12" fill="#FFFFFF">➤</text>
+    </g>
+
+    <!-- Bottom Navigation Bar (AI Tab Active) -->
+    <g id="BottomNavBar" transform="translate(0, 754)">
+      <rect width="390" height="90" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <g transform="translate(36, 16)">
+        <text x="5" y="14" font-size="14">🏠</text>
+        <text x="-2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Home</text>
+      </g>
+      <g transform="translate(116, 16)">
+        <text x="6" y="14" font-size="14">🧾</text>
+        <text x="-4" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Payments</text>
+      </g>
+      <g transform="translate(196, 16)">
+        <text x="6" y="14" font-size="14">💳</text>
+        <text x="2" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Wallet</text>
+      </g>
+      <!-- AI Active -->
+      <g transform="translate(276, 16)">
+        <circle cx="15" cy="10" r="14" fill="#EDE9FE"/>
+        <text x="8" y="14" font-size="12">✨</text>
+        <text x="5" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#6C2BD9">AI</text>
+      </g>
+      <g transform="translate(346, 16)">
+        <text x="6" y="14" font-size="14">⚙️</text>
+        <text x="3" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">More</text>
+      </g>
+    </g>
+  </g>
+</svg>
